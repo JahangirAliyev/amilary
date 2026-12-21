@@ -334,6 +334,11 @@
     }
     .modal-overlay, .modal-box { transition: none; }
   }
+  @media (max-width: 880px) {
+    .reveal-left, .reveal-left.delay-1, .reveal-left.delay-2, .reveal-left.delay-3, .reveal-left.delay-4 {
+      opacity: 1; transform: none; transition: none;
+    }
+  }
 
   /* ---------- Shop ---------- */
   .view-toggle {
@@ -1187,12 +1192,7 @@
   });
 
   var revealEls = document.querySelectorAll(".reveal-left");
-  var isNarrowScreen = window.matchMedia("(max-width: 880px)").matches;
-  if (isNarrowScreen) {
-    setTimeout(function(){
-      revealEls.forEach(function(el){ el.classList.add("is-visible"); });
-    }, 200);
-  } else if ("IntersectionObserver" in window) {
+  if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
         if (entry.isIntersecting) {
