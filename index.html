@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amilary atelier</title>
+<meta name="description" content="Hand-beaded brooches, pearl clutches and seasonal keepsakes made one piece at a time in Baku, Azerbaijan. Custom orders welcome.">
+<meta property="og:title" content="AMILARY — Handmade Beadwork from Baku">
+<meta property="og:description" content="Hand-beaded brooches, pearl clutches and seasonal keepsakes made one piece at a time in Baku, Azerbaijan. Custom orders welcome.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AMILARY — Handmade Beadwork from Baku">
+<meta name="twitter:description" content="Hand-beaded brooches, pearl clutches and seasonal keepsakes made one piece at a time in Baku, Azerbaijan. Custom orders welcome.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-body: 'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+    --color-bg: #faf5ee;
+    --color-surface: #fffdf9;
+    --color-surface-sunken: #f2e9dc;
+    --color-ink: #241917;
+    --color-ink-soft: #6b5a52;
+    --color-accent: #7a1326;
+    --color-accent-strong: #5c0e1d;
+    --color-accent-soft: #b4883f;
+    --color-line: #e6d9c4;
+    --color-on-accent: #fbf1e6;
+    --color-panel: #7a1326;
+    --color-panel-strong: #5c0e1d;
+    --color-on-panel: #fbf1e6;
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --color-bg: #18110f;
+      --color-surface: #221816;
+      --color-surface-sunken: #2c201c;
+      --color-ink: #f3e8df;
+      --color-ink-soft: #c9b4a8;
+      --color-accent: #c9972f;
+      --color-accent-strong: #e3b968;
+      --color-accent-soft: #d8b06a;
+      --color-line: #3c2d27;
+      --color-on-accent: #241619;
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --color-bg: #18110f;
+    --color-surface: #221816;
+    --color-surface-sunken: #2c201c;
+    --color-ink: #f3e8df;
+    --color-ink-soft: #c9b4a8;
+    --color-accent: #c9972f;
+    --color-accent-strong: #e3b968;
+    --color-accent-soft: #d8b06a;
+    --color-line: #3c2d27;
+    --color-on-accent: #241619;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  button { font-family: inherit; cursor: pointer; }
+
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 500; margin: 0; text-wrap: balance; }
+  p { margin: 0; }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- Header ---------- */
+  header.site {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .nav-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 24px;
+  }
+  .logo {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: 0.14em;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--color-ink);
+    white-space: nowrap;
+  }
+  nav.links {
+    display: flex;
+    gap: 28px;
+  }
+  nav.links a {
+    text-decoration: none;
+    font-size: 0.92rem;
+    color: var(--color-ink-soft);
+    letter-spacing: 0.02em;
+    transition: color 0.15s ease;
+    white-space: nowrap;
+  }
+  nav.links a:hover, nav.links a:focus-visible { color: var(--color-accent); }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .lang-switch {
+    display: flex;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .lang-switch button {
+    border: none;
+    background: transparent;
+    color: var(--color-ink-soft);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 6px 11px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .lang-switch button[aria-pressed="true"] {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 11px 20px;
+    border-radius: 999px;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--color-accent) 70%, transparent);
+  }
+  .btn-primary:hover { background: var(--color-accent-strong); }
+  .btn-outline {
+    background: transparent;
+    border-color: var(--color-line);
+    color: var(--color-ink);
+  }
+  .btn-outline:hover { border-color: var(--color-accent); color: var(--color-accent); }
+  .btn-small { padding: 8px 16px; font-size: 0.8rem; }
+
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-ink);
+  }
+  .mobile-menu {
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px 24px 20px;
+    border-bottom: 1px solid var(--color-line);
+    background: var(--color-bg);
+  }
+  .mobile-menu a {
+    padding: 10px 4px;
+    text-decoration: none;
+    color: var(--color-ink-soft);
+    border-top: 1px solid var(--color-line);
+    font-size: 0.95rem;
+  }
+  .mobile-menu.open { display: flex; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    color: var(--color-on-panel);
+    background:
+      radial-gradient(circle at 18% 22%, color-mix(in srgb, var(--color-accent-soft) 55%, transparent) 0, transparent 2.6px),
+      radial-gradient(circle at 62% 12%, color-mix(in srgb, var(--color-accent-soft) 45%, transparent) 0, transparent 2.2px),
+      radial-gradient(circle at 84% 48%, color-mix(in srgb, var(--color-accent-soft) 50%, transparent) 0, transparent 2.4px),
+      radial-gradient(circle at 35% 68%, color-mix(in srgb, var(--color-accent-soft) 40%, transparent) 0, transparent 2px),
+      radial-gradient(circle at 8% 82%, color-mix(in srgb, var(--color-accent-soft) 45%, transparent) 0, transparent 2.2px),
+      radial-gradient(circle at 92% 86%, color-mix(in srgb, var(--color-accent-soft) 40%, transparent) 0, transparent 2px),
+      linear-gradient(160deg, var(--color-panel-strong), var(--color-panel) 55%, var(--color-panel-strong));
+    background-size: 160px 160px, 220px 220px, 190px 190px, 170px 170px, 200px 200px, 180px 180px, 100% 100%;
+  }
+  .hero-inner {
+    position: relative;
+    padding: 108px 24px 96px;
+    max-width: 1120px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    letter-spacing: 0.02em;
+  }
+  .hero .tagline {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    color: color-mix(in srgb, var(--color-on-panel) 88%, transparent);
+    max-width: 44ch;
+  }
+  .hero .subhead {
+    max-width: 56ch;
+    font-size: 1.02rem;
+    color: color-mix(in srgb, var(--color-on-panel) 88%, transparent);
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 6px;
+  }
+  .hero-ctas .btn-primary {
+    border-color: color-mix(in srgb, var(--color-on-panel) 32%, transparent);
+  }
+
+  /* ---------- Sections ---------- */
+  section { padding: 88px 0; }
+  .section-head {
+    text-align: center;
+    max-width: 60ch;
+    margin: 0 auto 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .section-head h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); }
+  .section-head p { color: var(--color-ink-soft); font-size: 1.02rem; }
+  .kicker {
+    font-size: 0.76rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-accent-soft);
+    font-weight: 600;
+  }
+
+  /* ---------- Story (compact left-to-right reveal) ---------- */
+  .story .wrap {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .story-visual { display: flex; flex-direction: column; gap: 18px; }
+  .story-panel {
+    aspect-ratio: 4 / 5;
+    border-radius: 20px;
+    background:
+      radial-gradient(circle at 25% 20%, color-mix(in srgb, var(--color-accent-soft) 30%, transparent) 0, transparent 60%),
+      linear-gradient(145deg, var(--color-panel-strong), var(--color-panel));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .story-panel-icons { position: absolute; inset: 0; opacity: 0.22; pointer-events: none; }
+  .story-panel-icons svg { position: absolute; fill: none; stroke: var(--color-on-panel); stroke-width: 1.4; }
+  .story-panel-icons .icon-flower { width: 52%; top: 9%; left: 9%; }
+  .story-panel-icons .icon-bag { width: 38%; bottom: 10%; right: 10%; }
+  .story-panel .logo-mark {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    letter-spacing: 0.18em;
+    color: var(--color-on-panel);
+    opacity: 0.95;
+    position: relative;
+  }
+  .story h2 { font-size: clamp(1.8rem, 3.2vw, 2.4rem); margin: 10px 0 18px; }
+  .story-copy p.body-text { color: var(--color-ink-soft); font-size: 1.02rem; max-width: 58ch; margin-bottom: 14px; }
+  .story-copy p.body-text:last-child { margin-bottom: 0; }
+
+  /* ---------- Scroll reveal: slides in from the left, stays legible at rest ---------- */
+  .reveal-left {
+    opacity: 0.32;
+    transform: translateX(-56px);
+    transition: opacity 1.15s cubic-bezier(.16,1,.3,1), transform 1.15s cubic-bezier(.16,1,.3,1);
+  }
+  .reveal-left.is-visible { opacity: 1; transform: translateX(0); }
+  .reveal-left.delay-1 { transition-delay: .14s; }
+  .reveal-left.delay-2 { transition-delay: .28s; }
+  .reveal-left.delay-3 { transition-delay: .42s; }
+  .reveal-left.delay-4 { transition-delay: .56s; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-left, .reveal-left.delay-1, .reveal-left.delay-2, .reveal-left.delay-3, .reveal-left.delay-4 {
+      opacity: 1; transform: none; transition: none;
+    }
+    .modal-overlay, .modal-box { transition: none; }
+  }
+
+  /* ---------- Shop ---------- */
+  .view-toggle {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 36px;
+  }
+  .view-tab {
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    color: var(--color-ink-soft);
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 9px 20px;
+    border-radius: 999px;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .view-tab:hover { border-color: var(--color-accent-soft); color: var(--color-ink); }
+  .view-tab.active { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent); }
+  #singlesPanel[hidden], #collectionsPanel[hidden] { display: none; }
+
+  .shop-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 20px;
+  }
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 18px;
+    padding: 28px 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  .card[data-product], .card[data-collection] { cursor: pointer; }
+  .card[data-product]:focus-visible, .card[data-collection]:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px -20px rgba(0,0,0,0.25);
+    border-color: var(--color-accent-soft);
+  }
+  .card-soon {
+    border-style: dashed;
+    background: color-mix(in srgb, var(--color-surface) 70%, var(--color-surface-sunken));
+  }
+  .badge-soon {
+    align-self: flex-start;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .card-sketch {
+    aspect-ratio: 1 / 0.82;
+    border-radius: 12px;
+    background:
+      repeating-linear-gradient(135deg, color-mix(in srgb, var(--color-accent-soft) 10%, transparent) 0 2px, transparent 2px 14px),
+      var(--color-surface-sunken);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-accent);
+    border: 1px solid var(--color-line);
+  }
+  .card-sketch svg { width: 44%; height: 44%; }
+  .card h3 { font-size: 1.15rem; }
+  .card p.desc { color: var(--color-ink-soft); font-size: 0.92rem; flex-grow: 1; }
+  .card .btn { align-self: flex-start; }
+
+  .collections-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .collection-includes {
+    font-size: 0.82rem;
+    color: var(--color-ink-soft);
+    border-top: 1px solid var(--color-line);
+    padding-top: 10px;
+  }
+
+  /* ---------- Atelier / made-to-order ---------- */
+  .atelier { background: var(--color-surface-sunken); }
+  .atelier-single {
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .atelier-single h2 { font-size: clamp(1.8rem, 3.2vw, 2.4rem); margin: 12px 0 16px; }
+  .atelier-single p.body-text { color: var(--color-ink-soft); font-size: 1.02rem; max-width: 56ch; margin: 0 auto; }
+  .feature-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px 28px;
+    list-style: none;
+    margin: 30px 0 0;
+    padding: 0;
+  }
+  .feature-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.96rem;
+  }
+  .feature-list svg { width: 20px; height: 20px; color: var(--color-accent); flex-shrink: 0; }
+
+  /* ---------- Custom order ---------- */
+  .custom-wrap {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 56px;
+    align-items: start;
+  }
+  .custom-copy h2 { font-size: clamp(1.8rem, 3.2vw, 2.4rem); margin-bottom: 14px; }
+  .custom-copy p { color: var(--color-ink-soft); max-width: 42ch; }
+  .custom-copy .mini-steps { margin-top: 28px; display: flex; flex-direction: column; gap: 16px; }
+  .mini-step { display: flex; gap: 14px; }
+  .mini-step .num {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--color-accent-soft);
+    color: var(--color-accent);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .mini-step p { font-size: 0.92rem; color: var(--color-ink-soft); }
+
+  form.order-form {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 20px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .field { display: flex; flex-direction: column; gap: 8px; }
+  .field label { font-size: 0.86rem; font-weight: 600; color: var(--color-ink-soft); }
+  .field input, .field select, .field textarea {
+    font-family: inherit;
+    font-size: 0.96rem;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--color-line);
+    background: var(--color-bg);
+    color: var(--color-ink);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: 2px solid var(--color-accent-soft);
+    outline-offset: 1px;
+    border-color: var(--color-accent-soft);
+  }
+  .field textarea { resize: vertical; min-height: 96px; }
+  .order-form .btn { width: 100%; justify-content: center; padding: 13px 20px; font-size: 0.94rem; }
+  .form-note { font-size: 0.8rem; color: var(--color-ink-soft); text-align: center; }
+
+  /* ---------- Contact / footer ---------- */
+  footer.site {
+    background: var(--color-surface-sunken);
+    border-top: 1px solid var(--color-line);
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.9fr;
+    gap: 40px;
+    padding-bottom: 36px;
+  }
+  .contact-grid h3 { font-size: 1.1rem; margin-bottom: 14px; }
+  .contact-links { display: flex; flex-direction: column; gap: 12px; list-style: none; padding: 0; margin: 0; }
+  .contact-links a, .contact-links span {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; color: var(--color-ink-soft); font-size: 0.94rem;
+  }
+  .contact-links a:hover { color: var(--color-accent); }
+  .contact-links svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .direct-contact { margin-top: 16px; display: flex; flex-direction: column; gap: 3px; }
+  .direct-contact-label {
+    font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--color-accent-soft); font-weight: 700;
+  }
+  .direct-contact-name { font-family: var(--font-display); font-size: 1.1rem; color: var(--color-ink); }
+  .direct-contact-phone { font-size: 0.95rem; color: var(--color-ink-soft); }
+  .footer-bottom {
+    border-top: 1px solid var(--color-line);
+    padding: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.82rem;
+    color: var(--color-ink-soft);
+  }
+
+  /* ---------- Floating WhatsApp ---------- */
+  .float-whatsapp {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 24px -8px rgba(0,0,0,0.4);
+    z-index: 60;
+    text-decoration: none;
+    transition: transform 0.15s ease;
+  }
+  .float-whatsapp:hover { transform: scale(1.06); }
+  .float-whatsapp svg { width: 26px; height: 26px; }
+
+  /* ---------- Product modal ---------- */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: color-mix(in srgb, #000 55%, transparent);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.28s ease, visibility 0s linear 0.28s;
+  }
+  .modal-overlay.open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.28s ease, visibility 0s linear 0s;
+  }
+  .modal-box {
+    background: var(--color-surface);
+    border-radius: 20px;
+    max-width: 960px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 0;
+    transform: scale(0.96);
+    transition: transform 0.28s cubic-bezier(.16,1,.3,1);
+  }
+  .modal-overlay.open .modal-box { transform: scale(1); }
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-size: 1.4rem;
+    line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 2;
+  }
+  .modal-slider { position: relative; overflow: hidden; background: var(--color-surface-sunken); }
+  .modal-slide-track { display: flex; height: 100%; transition: transform 0.5s cubic-bezier(.4,0,.2,1); }
+  .modal-slide {
+    min-width: 100%;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 24px;
+  }
+  .modal-slide-art { width: 48%; color: var(--color-accent); }
+  .modal-slide-art svg { width: 100%; height: 100%; }
+  .modal-slide-caption { font-size: 0.82rem; color: var(--color-ink-soft); letter-spacing: 0.04em; text-transform: uppercase; }
+  .modal-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: color-mix(in srgb, var(--color-surface) 85%, transparent);
+    color: var(--color-ink);
+    font-size: 1.3rem;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  .modal-arrow-prev { left: 12px; }
+  .modal-arrow-next { right: 12px; }
+  .modal-dots { position: absolute; bottom: 4px; left: 0; right: 0; display: flex; gap: 2px; justify-content: center; }
+  .modal-dot {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-dot::after {
+    content: "";
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--color-ink) 25%, transparent);
+  }
+  .modal-dot.active::after { background: var(--color-accent); }
+  .modal-dot:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .modal-info { padding: 44px 40px; display: flex; flex-direction: column; gap: 16px; }
+  .modal-info h3 { font-size: 1.7rem; }
+  .modal-info .desc { color: var(--color-ink-soft); font-size: 1.02rem; }
+  .modal-inspiration { border-top: 1px solid var(--color-line); padding-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .modal-inspiration p { font-size: 0.92rem; color: var(--color-ink-soft); font-style: italic; }
+
+  @media (max-width: 880px) {
+    nav.links { display: none; }
+    .menu-toggle { display: flex; }
+    .shop-grid { grid-template-columns: repeat(2, 1fr); }
+    .collections-grid { grid-template-columns: repeat(2, 1fr); }
+    .story .wrap, .custom-wrap { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 28px; }
+    .modal-box { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .shop-grid { grid-template-columns: 1fr; }
+    .collections-grid { grid-template-columns: 1fr; }
+    .hero-inner { padding: 88px 20px 72px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-row">
+    <a href="#home" class="logo">AMILARY</a>
+    <nav class="links">
+      <a href="#home" data-i18n="nav_home">Home</a>
+      <a href="#story" data-i18n="nav_story">Our Story</a>
+      <a href="#shop" data-i18n="nav_shop">Shop</a>
+      <a href="#custom" data-i18n="nav_custom">Custom Order</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="az" aria-pressed="false">AZ</button>
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home" data-i18n="nav_home">Home</a>
+    <a href="#story" data-i18n="nav_story">Our Story</a>
+    <a href="#shop" data-i18n="nav_shop">Shop</a>
+    <a href="#custom" data-i18n="nav_custom">Custom Order</a>
+    <a href="#contact" data-i18n="nav_contact">Contact</a>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <h1>AMILARY</h1>
+    <p class="tagline" data-i18n="hero_tagline">An eye for beauty, since 2020</p>
+    <p class="subhead" data-i18n="hero_subhead">Hand-beaded brooches, pearl clutches and seasonal keepsakes, made one piece at a time by a single maker in Baku.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#shop" data-i18n="cta_shop">View Shop</a>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="wrap">
+    <div class="story-visual">
+      <div class="story-panel reveal-left">
+        <div class="story-panel-icons">
+          <svg class="icon-flower" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10c6 4 10 10 10 16a10 10 0 0 1-20 0c0-6 4-12 10-16Z"/><path d="M16 30c-5 2-9 7-9 13a9 9 0 0 0 18 0c0-5-3-10-9-13Z"/><path d="M48 30c5 2 9 7 9 13a9 9 0 0 1-18 0c0-5 3-10 9-13Z"/><circle cx="32" cy="34" r="4"/></svg>
+          <svg class="icon-bag" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 28c0-8 8-14 18-14s18 6 18 14v20a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V28Z"/><path d="M24 28a8 8 0 0 1 16 0"/></svg>
+        </div>
+        <span class="logo-mark">AMILARY</span>
+      </div>
+    </div>
+    <div class="story-copy">
+      <span class="kicker reveal-left delay-1" data-i18n="story_kicker">Since 2020</span>
+      <h2 class="reveal-left delay-1" data-i18n="story_heading">Our Story</h2>
+      <p class="body-text reveal-left delay-2" data-i18n="story_beat1">AMILARY began in 2020 with a simple belief: that beauty lives in details done by hand.</p>
+      <p class="body-text reveal-left delay-3" data-i18n="story_beat2">What started as a small beading practice in Baku has grown into brooches, bags and keepsakes worn and gifted across Azerbaijan.</p>
+      <p class="body-text reveal-left delay-4" data-i18n="story_beat3">Every piece is still beaded stitch by stitch, bead by bead — by the same two hands that started it all.</p>
+    </div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 data-i18n="shop_heading">Shop</h2>
+      <p data-i18n="shop_sub">Every piece is hand-beaded to order — no two are exactly alike.</p>
+    </div>
+    <div class="view-toggle" role="group" aria-label="Shop view">
+      <button type="button" class="view-tab active" data-view="singles" aria-pressed="true" data-i18n="tab_singles">Singles</button>
+      <button type="button" class="view-tab" data-view="collections" aria-pressed="false" data-i18n="tab_collections">Collections</button>
+    </div>
+
+    <div class="shop-grid" id="singlesPanel">
+      <div class="card" data-product="christmas" role="button" tabindex="0">
+        <div class="card-sketch">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M32 6v8"/>
+            <circle cx="32" cy="34" r="18"/>
+            <path d="M32 22v24M20 34h24"/>
+          </svg>
+        </div>
+        <h3 data-i18n="card_christmas_title">Christmas Ornament</h3>
+        <p class="desc" data-i18n="card_christmas_desc">A beaded bauble or tree trimming, available each holiday season.</p>
+        <a class="btn btn-outline btn-small whatsapp-link" href="#" target="_blank" rel="noopener" data-wa-key="wa_inquire_christmas" data-i18n="btn_inquire">Inquire</a>
+      </div>
+
+      <div class="card" data-product="brooch" role="button" tabindex="0">
+        <div class="card-sketch">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M32 10c6 4 10 10 10 16a10 10 0 0 1-20 0c0-6 4-12 10-16Z"/>
+            <path d="M16 30c-5 2-9 7-9 13a9 9 0 0 0 18 0c0-5-3-10-9-13Z"/>
+            <path d="M48 30c5 2 9 7 9 13a9 9 0 0 1-18 0c0-5 3-10 9-13Z"/>
+            <circle cx="32" cy="34" r="4"/>
+          </svg>
+        </div>
+        <h3 data-i18n="card_brooch_title">Beaded Brooch</h3>
+        <p class="desc" data-i18n="card_brooch_desc">A crystal and bead-embroidered brooch in a botanical or butterfly motif.</p>
+        <a class="btn btn-outline btn-small whatsapp-link" href="#" target="_blank" rel="noopener" data-wa-key="wa_inquire_brooch" data-i18n="btn_inquire">Inquire</a>
+      </div>
+
+      <div class="card" data-product="clutch" role="button" tabindex="0">
+        <div class="card-sketch">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M14 28c0-8 8-14 18-14s18 6 18 14v20a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V28Z"/>
+            <path d="M24 28a8 8 0 0 1 16 0"/>
+            <circle cx="20" cy="36" r="1.4" fill="currentColor" stroke="none"/>
+            <circle cx="28" cy="40" r="1.4" fill="currentColor" stroke="none"/>
+            <circle cx="36" cy="36" r="1.4" fill="currentColor" stroke="none"/>
+            <circle cx="44" cy="40" r="1.4" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <h3 data-i18n="card_clutch_title">Pearl Clutch</h3>
+        <p class="desc" data-i18n="card_clutch_desc">A hand-beaded pearl and crystal evening bag, finished with feather trim.</p>
+        <a class="btn btn-outline btn-small whatsapp-link" href="#" target="_blank" rel="noopener" data-wa-key="wa_inquire_clutch" data-i18n="btn_inquire">Inquire</a>
+      </div>
+
+      <div class="card card-soon">
+        <span class="badge-soon" data-i18n="badge_soon">Coming Soon</span>
+        <div class="card-sketch">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M32 8c-6 9-14 15-14 26a14 14 0 0 0 28 0c0-11-8-17-14-26Z"/>
+          </svg>
+        </div>
+        <h3 data-i18n="card_novruz_title">New for Novruz</h3>
+        <p class="desc" data-i18n="card_novruz_desc">Fresh designs are in the works for the Novruz season — check back soon.</p>
+        <a class="btn btn-outline btn-small whatsapp-link" href="#" target="_blank" rel="noopener" data-wa-key="wa_notify_novruz" data-i18n="btn_notify">Notify Me</a>
+      </div>
+    </div>
+
+    <div class="collections-grid" id="collectionsPanel" hidden>
+      <div class="card" data-collection="collection1" role="button" tabindex="0">
+        <div class="card-sketch">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M32 6v8"/><circle cx="32" cy="34" r="18"/><path d="M32 22v24M20 34h24"/>
+          </svg>
+        </div>
+        <h3 data-i18n="coll1_title">Winter Garden Collection</h3>
+        <p class="desc" data-i18n="coll1_desc">A festive pairing of a beaded Christmas ornament and a botanical brooch — for the tree and the collar alike.</p>
+        <p class="collection-includes" data-i18n="coll1_includes">Includes: Christmas Ornament + Beaded Brooch</p>
+        <a class="btn btn-outline btn-small whatsapp-link" href="#" target="_blank" rel="noopener" data-wa-key="wa_inquire_collection1" data-i18n="btn_inquire">Inquire</a>
+      </div>
+
+      <div class="card" data-collection="collection2" role="button" tabindex="0">
+        <div class="card-sketch">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M14 28c0-8 8-14 18-14s18 6 18 14v20a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V28Z"/><path d="M24 28a8 8 0 0 1 16 0"/>
+          </svg>
+        </div>
+        <h3 data-i18n="coll2_title">Caspian Nights Collection</h3>
+        <p class="desc" data-i18n="coll2_desc">An evening edit: a pearl clutch paired with a crystal brooch, for nights by the water.</p>
+        <p class="collection-includes" data-i18n="coll2_includes">Includes: Pearl Clutch + Beaded Brooch</p>
+        <a class="btn btn-outline btn-small whatsapp-link" href="#" target="_blank" rel="noopener" data-wa-key="wa_inquire_collection2" data-i18n="btn_inquire">Inquire</a>
+      </div>
+
+      <div class="card card-soon" data-collection="collection3" role="button" tabindex="0">
+        <span class="badge-soon" data-i18n="badge_preview">Preview</span>
+        <div class="card-sketch">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M32 8c-6 9-14 15-14 26a14 14 0 0 0 28 0c0-11-8-17-14-26Z"/>
+          </svg>
+        </div>
+        <h3 data-i18n="coll3_title">Novruz Bloom Collection</h3>
+        <p class="desc" data-i18n="coll3_desc">A preview edit for the Novruz season, pairing new seasonal pieces with a signature brooch.</p>
+        <p class="collection-includes" data-i18n="coll3_includes">Includes: New for Novruz + Beaded Brooch</p>
+        <a class="btn btn-outline btn-small whatsapp-link" href="#" target="_blank" rel="noopener" data-wa-key="wa_inquire_collection3" data-i18n="btn_notify">Notify Me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="atelier">
+  <div class="wrap atelier-single">
+    <span class="kicker" data-i18n="atelier_kicker">How It's Made</span>
+    <h2 data-i18n="atelier_heading">By hand, start to finish</h2>
+    <p class="body-text" data-i18n="atelier_body">AMILARY is a solo atelier — every brooch, bag and ornament is beaded by hand, which means pieces are made in limited numbers each season. Please allow time for your order; it's worth the wait.</p>
+    <ul class="feature-list">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2Z"/></svg><span data-i18n="feature1">Hand-beaded in Baku</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 7v5l3.5 3.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg><span data-i18n="feature2">Made to order</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7l8-4 8 4-8 4-8-4Zm0 5l8 4 8-4M4 17l8 4 8-4"/></svg><span data-i18n="feature3">Limited each season</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="custom">
+  <div class="wrap custom-wrap">
+    <div class="custom-copy">
+      <span class="kicker" data-i18n="custom_kicker">Bespoke</span>
+      <h2 data-i18n="custom_heading">Start a custom order</h2>
+      <p data-i18n="custom_sub">Tell us what you have in mind and we'll reply on WhatsApp.</p>
+      <div class="mini-steps">
+        <div class="mini-step"><span class="num">1</span><p data-i18n="step1">Share the piece and occasion you're imagining.</p></div>
+        <div class="mini-step"><span class="num">2</span><p data-i18n="step2">We reply on WhatsApp with options and timing.</p></div>
+        <div class="mini-step"><span class="num">3</span><p data-i18n="step3">Your piece is beaded by hand, just for you.</p></div>
+      </div>
+    </div>
+    <form class="order-form" id="orderForm">
+      <div class="field">
+        <label for="fName" data-i18n="label_name">Your name</label>
+        <input id="fName" type="text" required>
+      </div>
+      <div class="field">
+        <label for="fInterest" data-i18n="label_interest">Interested in</label>
+        <select id="fInterest">
+          <option value="" data-i18n="opt_brooch">Beaded Brooch</option>
+          <option value="" data-i18n="opt_bag">Pearl Clutch</option>
+          <option value="" data-i18n="opt_ornament">Christmas Ornament</option>
+          <option value="" data-i18n="opt_other">Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fMessage" data-i18n="label_message">Tell us about your order</label>
+        <textarea id="fMessage" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" data-i18n="submit_whatsapp">Send via WhatsApp</button>
+      <p class="form-note" data-i18n="form_note">Opens WhatsApp with your details filled in — nothing is sent until you press send there.</p>
+    </form>
+  </div>
+</section>
+
+<footer class="site" id="contact">
+  <div class="wrap">
+    <div class="contact-grid" style="padding-top: 56px;">
+      <div>
+        <h3 data-i18n="contact_heading">Get in Touch</h3>
+        <p class="body-text" style="color:var(--color-ink-soft); max-width:40ch;" data-i18n="contact_sub">For orders, custom pieces or questions — message us directly.</p>
+        <div class="direct-contact">
+          <span class="direct-contact-label" data-i18n="direct_contact_label">Direct Contact</span>
+          <span class="direct-contact-name" data-i18n="owner_name_placeholder">[Owner's name]</span>
+          <span class="direct-contact-phone">+994 00 000 00 00</span>
+        </div>
+      </div>
+      <div>
+        <h3 data-i18n="nav_contact">Contact</h3>
+        <ul class="contact-links">
+          <li>
+            <a class="whatsapp-link" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.4 0 222-99.6 222-222 0-59.3-23.1-115-65-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+              <span data-i18n="whatsapp_label">WhatsApp</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.instagram.com/the.amilary/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+              <span>@the.amilary</span>
+            </a>
+          </li>
+          <li>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 22s7-7.1 7-12.5A7 7 0 0 0 5 9.5C5 14.9 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>
+              <span data-i18n="location">Baku, Azerbaijan</span>
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n="footer_rights">All pieces handmade to order.</span>
+      <span>&copy; 2020 AMILARY</span>
+    </div>
+  </div>
+</footer>
+
+<a class="float-whatsapp whatsapp-link" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.4 0 222-99.6 222-222 0-59.3-23.1-115-65-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+</a>
+
+<div class="modal-overlay" id="productModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    <div class="modal-slider">
+      <div class="modal-slide-track" id="slideTrack"></div>
+      <button class="modal-arrow modal-arrow-prev" id="arrowPrev" aria-label="Previous">&#8249;</button>
+      <button class="modal-arrow modal-arrow-next" id="arrowNext" aria-label="Next">&#8250;</button>
+      <div class="modal-dots" id="slideDots"></div>
+    </div>
+    <div class="modal-info">
+      <h3 id="modalTitle"></h3>
+      <p class="desc" id="modalDesc"></p>
+      <div class="modal-inspiration">
+        <span class="kicker" data-i18n="inspiration_label">The Inspiration</span>
+        <p id="modalInspiration"></p>
+      </div>
+      <a class="btn btn-primary" id="modalInquire" href="#" target="_blank" rel="noopener" data-i18n="btn_inquire">Inquire</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var WHATSAPP_NUMBER = "994000000000"; // placeholder — not a real line
+
+  var dict = {
+    en: {
+      nav_home:"Home", nav_story:"Our Story", nav_shop:"Shop", nav_custom:"Custom Order", nav_contact:"Contact",
+      hero_tagline:"An eye for beauty, since 2020",
+      hero_subhead:"Hand-beaded brooches, pearl clutches and seasonal keepsakes, made one piece at a time by a single maker in Baku.",
+      cta_shop:"View Shop",
+      story_kicker:"Since 2020", story_heading:"Our Story",
+      story_beat1:"AMILARY began in 2020 with a simple belief: that beauty lives in details done by hand.",
+      story_beat2:"What started as a small beading practice in Baku has grown into brooches, bags and keepsakes worn and gifted across Azerbaijan.",
+      story_beat3:"Every piece is still beaded stitch by stitch, bead by bead — by the same two hands that started it all.",
+      shop_heading:"Shop", shop_sub:"Every piece is hand-beaded to order — no two are exactly alike.",
+      tab_singles:"Pieces", tab_collections:"Collections",
+      card_christmas_title:"Christmas Ornament", card_christmas_desc:"A beaded bauble or tree trimming, available each holiday season.",
+      card_brooch_title:"Beaded Brooch", card_brooch_desc:"A crystal and bead-embroidered brooch in a botanical or butterfly motif.",
+      card_clutch_title:"Pearl Clutch", card_clutch_desc:"A hand-beaded pearl and crystal evening bag, finished with feather trim.",
+      card_novruz_title:"New for Novruz", card_novruz_desc:"Fresh designs are in the works for the Novruz season — check back soon.",
+      badge_soon:"Coming Soon", btn_inquire:"Inquire", btn_notify:"Notify Me", badge_preview:"Preview",
+      coll1_title:"Winter Garden Collection", coll1_desc:"A festive pairing of a beaded Christmas ornament and a botanical brooch — for the tree and the collar alike.", coll1_includes:"Includes: Christmas Ornament + Beaded Brooch",
+      coll2_title:"Caspian Nights Collection", coll2_desc:"An evening edit: a pearl clutch paired with a crystal brooch, for nights by the water.", coll2_includes:"Includes: Pearl Clutch + Beaded Brooch",
+      coll3_title:"Novruz Bloom Collection", coll3_desc:"A preview edit for the Novruz season, pairing new seasonal pieces with a signature brooch.", coll3_includes:"Includes: New for Novruz + Beaded Brooch",
+      wa_inquire_christmas:"Hi AMILARY! I'm interested in the Christmas Ornament.",
+      wa_inquire_brooch:"Hi AMILARY! I'm interested in the Beaded Brooch.",
+      wa_inquire_clutch:"Hi AMILARY! I'm interested in the Pearl Clutch.",
+      wa_notify_novruz:"Hi AMILARY! Please notify me when the Novruz pieces launch.",
+      wa_inquire_collection1:"Hi AMILARY! I'm interested in the Winter Garden Collection.",
+      wa_inquire_collection2:"Hi AMILARY! I'm interested in the Caspian Nights Collection.",
+      wa_inquire_collection3:"Hi AMILARY! Please notify me about the Novruz Bloom Collection.",
+      coll1_insp:"Paired for the same reason they're both loved at Christmas: shine that catches the light, whether on a tree or a collar.",
+      coll2_insp:"Paired for evenings that call for both a bag and a finishing touch — the Caspian's dark water glinting on both.",
+      coll3_insp:"A preview pairing for spring — new seasonal work alongside the brooch that first captured AMILARY's botanical motifs.",
+      inspiration_label:"The Inspiration",
+      insp_christmas:"Inspired by quiet winter evenings in Baku — pine branches catching lamplight, and the hush before the New Year.",
+      insp_brooch:"Inspired by the orchids and butterflies that appear each spring in Absheron gardens.",
+      insp_clutch:"Inspired by the Caspian at dusk — dark water, scattered light, and a touch of old-world glamour.",
+      slide_caption_1:"Front view", slide_caption_2:"Close-up detail", slide_caption_3:"In the making", slide_label:"Slide",
+      atelier_kicker:"How It's Made", atelier_heading:"By hand, start to finish",
+      atelier_body:"AMILARY is a solo atelier — every brooch, bag and ornament is beaded by hand, which means pieces are made in limited numbers each season. Please allow time for your order; it's worth the wait.",
+      feature1:"Hand-beaded in Baku", feature2:"Made to order", feature3:"Limited each season",
+      custom_kicker:"Bespoke", custom_heading:"Start a custom order", custom_sub:"Tell us what you have in mind and we'll reply on WhatsApp.",
+      step1:"Share the piece and occasion you're imagining.", step2:"We reply on WhatsApp with options and timing.", step3:"Your piece is beaded by hand, just for you.",
+      label_name:"Your name", label_interest:"Interested in", label_message:"Tell us about your order",
+      opt_brooch:"Beaded Brooch", opt_bag:"Pearl Clutch", opt_ornament:"Christmas Ornament", opt_other:"Other",
+      submit_whatsapp:"Send via WhatsApp", form_note:"Opens WhatsApp with your details filled in — nothing is sent until you press send there.",
+      contact_heading:"Get in Touch", contact_sub:"For orders, custom pieces or questions — message us directly.",
+      direct_contact_label:"Direct Contact", owner_name_placeholder:"[Owner's name]",
+      whatsapp_label:"WhatsApp", location:"Baku, Azerbaijan",
+      footer_rights:"All pieces handmade to order.",
+      wa_greeting:"Hi AMILARY! My name is", wa_interest:"I'm interested in:", wa_message:"Message:"
+    },
+    az: {
+      nav_home:"Ana səhifə", nav_story:"Hekayəmiz", nav_shop:"Mağaza", nav_custom:"Fərdi sifariş", nav_contact:"Əlaqə",
+      hero_tagline:"2020-ci ildən gözəlliyə həsr olunmuş baxış",
+      hero_subhead:"Bakıda bir ustanın əlləri ilə, dənə-dənə hazırlanan muncuqlu broşlar, mirvari çantalar və mövsümi hədiyyələr.",
+      cta_shop:"Mağazaya bax",
+      story_kicker:"2020-ci ildən", story_heading:"Hekayəmiz",
+      story_beat1:"AMILARY 2020-ci ildə sadə bir inancla başladı: gözəllik əl ilə edilən detallardadır.",
+      story_beat2:"Bakıda kiçik bir hobbi kimi başlayan bu iş, bu gün Azərbaycan daxilində geyilən və hədiyyə edilən broşlara, çantalara və xatirə əşyalarına çevrilib.",
+      story_beat3:"Hər bir məhsul bu gün də eyni əllərlə, tikiş-tikiş, muncuq-muncuq hazırlanır.",
+      shop_heading:"Mağaza", shop_sub:"Hər bir məhsul sifarişlə, əl ilə muncuqlanaraq hazırlanır — heç biri eyni deyil.",
+      tab_singles:"Məhsullar", tab_collections:"Kolleksiyalar",
+      card_christmas_title:"Milad Bəzəyi", card_christmas_desc:"Hər bayram mövsümündə təqdim olunan muncuqlu bir top və ya ağac bəzəyi.",
+      card_brooch_title:"Muncuqlu Broş", card_brooch_desc:"Botanik və ya kəpənək motivli, kristal və muncuqla naxışlanmış broş.",
+      card_clutch_title:"Mirvari Çanta", card_clutch_desc:"Əl ilə mirvari və kristalla bəzədilmiş, lələk haşiyəli axşam çantası.",
+      card_novruz_title:"Novruz üçün yeni", card_novruz_desc:"Novruz mövsümü üçün yeni dizaynlar hazırlanır — tezliklə.",
+      badge_soon:"Tezliklə", btn_inquire:"Sorğu göndər", btn_notify:"Mənə bildir", badge_preview:"Önbaxış",
+      coll1_title:"Qış Bağı Kolleksiyası", coll1_desc:"Muncuqlu Milad bəzəyi ilə botanik broşun bayramsayağı birləşməsi — həm ağac, həm yaxalıq üçün.", coll1_includes:"Daxildir: Milad Bəzəyi + Muncuqlu Broş",
+      coll2_title:"Xəzər Gecələri Kolleksiyası", coll2_desc:"Axşam seçimi: mirvari çanta və kristal broş, dəniz kənarı gecələri üçün.", coll2_includes:"Daxildir: Mirvari Çanta + Muncuqlu Broş",
+      coll3_title:"Novruz Çiçəyi Kolleksiyası", coll3_desc:"Novruz mövsümü üçün önizləmə seçimi, yeni mövsümi məhsulları imza broşla birləşdirir.", coll3_includes:"Daxildir: Novruz yeniliyi + Muncuqlu Broş",
+      wa_inquire_christmas:"Salam AMILARY! Milad Bəzəyi ilə maraqlanıram.",
+      wa_inquire_brooch:"Salam AMILARY! Muncuqlu Broş ilə maraqlanıram.",
+      wa_inquire_clutch:"Salam AMILARY! Mirvari Çanta ilə maraqlanıram.",
+      wa_notify_novruz:"Salam AMILARY! Novruz məhsulları çıxanda mənə bildirin.",
+      wa_inquire_collection1:"Salam AMILARY! Qış Bağı Kolleksiyası ilə maraqlanıram.",
+      wa_inquire_collection2:"Salam AMILARY! Xəzər Gecələri Kolleksiyası ilə maraqlanıram.",
+      wa_inquire_collection3:"Salam AMILARY! Novruz Çiçəyi Kolleksiyası haqqında mənə bildirin.",
+      coll1_insp:"Hər ikisi Milad bayramında sevilən eyni səbəbdən birləşdirilib: ağacda da, yaxada da işıq saçan parıltı.",
+      coll2_insp:"Həm çanta, həm də zərif bir detala ehtiyac duyulan axşamlar üçün birləşdirilib — Xəzərin qaranlıq suyunun parıltısı hər ikisində.",
+      coll3_insp:"Bahar üçün önizləmə birləşməsi — AMILARY-nin botanik motivlərini ilk dəfə əks etdirən broşla yeni mövsümi iş bir yerdə.",
+      inspiration_label:"İlham mənbəyi",
+      insp_christmas:"Bakının sakit qış axşamlarından ilhamlanıb — lampa işığında parıldayan şam budaqları və Yeni il ərəfəsinin sükutu.",
+      insp_brooch:"Abşeron bağlarında hər bahar peyda olan orxide çiçəkləri və kəpənəklərdən ilhamlanıb.",
+      insp_clutch:"Alacakaranlıqda Xəzər dənizindən ilhamlanıb — qaranlıq sular, səpələnmiş işıqlar və köhnə dövrün zərifliyi.",
+      slide_caption_1:"Ön görünüş", slide_caption_2:"Yaxından görünüş", slide_caption_3:"Hazırlanma prosesi", slide_label:"Şəkil",
+      atelier_kicker:"Necə Hazırlanır", atelier_heading:"Əl ilə, əvvəldən sona kimi",
+      atelier_body:"AMILARY tək bir ustanın əl işidir — hər broş, çanta və bəzək əl ilə muncuqlanır, buna görə hər mövsüm məhdud sayda məhsul hazırlanır. Sifarişiniz üçün vaxt ayırın, buna dəyər.",
+      feature1:"Bakıda əl ilə muncuqlanıb", feature2:"Sifarişlə hazırlanır", feature3:"Hər mövsüm məhdud sayda",
+      custom_kicker:"Fərdi Sifariş", custom_heading:"Fərdi sifariş ver", custom_sub:"Nə istədiyinizi bizə bildirin, WhatsApp vasitəsilə cavab verəcəyik.",
+      step1:"Düşündüyünüz məhsulu və tədbiri bizə bildirin.", step2:"WhatsApp vasitəsilə variantlar və vaxt haqqında cavab veririk.", step3:"Məhsulunuz yalnız sizin üçün əl ilə muncuqlanır.",
+      label_name:"Adınız", label_interest:"Maraqlandığınız məhsul", label_message:"Sifarişiniz haqqında bizə yazın",
+      opt_brooch:"Muncuqlu Broş", opt_bag:"Mirvari Çanta", opt_ornament:"Milad Bəzəyi", opt_other:"Digər",
+      submit_whatsapp:"WhatsApp ilə göndər", form_note:"WhatsApp açılacaq və məlumatlarınız doldurulacaq — siz göndər düyməsini basana qədər heç nə göndərilmir.",
+      contact_heading:"Bizimlə əlaqə", contact_sub:"Sifarişlər, fərdi məhsullar və ya suallar üçün birbaşa yazın.",
+      direct_contact_label:"Birbaşa Əlaqə", owner_name_placeholder:"[Sahibinin adı]",
+      whatsapp_label:"WhatsApp", location:"Bakı, Azərbaycan",
+      footer_rights:"Bütün məhsullar sifarişlə əl ilə hazırlanır.",
+      wa_greeting:"Salam AMILARY! Mənim adım", wa_interest:"Maraqlandığım məhsul:", wa_message:"Mesaj:"
+    },
+    ru: {
+      nav_home:"Главная", nav_story:"Наша история", nav_shop:"Магазин", nav_custom:"Индивидуальный заказ", nav_contact:"Контакты",
+      hero_tagline:"Взгляд, влюблённый в красоту, с 2020 года",
+      hero_subhead:"Расшитые бисером броши, жемчужные клатчи и сезонные подарки — каждое изделие создаётся вручную одним мастером в Баку.",
+      cta_shop:"Смотреть магазин",
+      story_kicker:"С 2020 года", story_heading:"Наша история",
+      story_beat1:"AMILARY началась в 2020 году с простой веры: красота — в деталях, сделанных вручную.",
+      story_beat2:"То, что начиналось как небольшое увлечение бисероплетением в Баку, выросло в броши, сумки и памятные подарки, которые носят и дарят по всему Азербайджану.",
+      story_beat3:"Каждое изделие по-прежнему создаётся теми же руками — стежок за стежком, бусина за бусиной.",
+      shop_heading:"Магазин", shop_sub:"Каждое изделие расшивается бисером вручную по заказу — одинаковых не бывает.",
+      tab_singles:"Изделия", tab_collections:"Коллекции",
+      card_christmas_title:"Рождественское украшение", card_christmas_desc:"Расшитый бисером шар или новогоднее украшение — только в праздничный сезон.",
+      card_brooch_title:"Брошь из бисера", card_brooch_desc:"Брошь, расшитая кристаллами и бисером, с ботаническим мотивом или бабочкой.",
+      card_clutch_title:"Жемчужный клатч", card_clutch_desc:"Вечерняя сумка, расшитая жемчугом и кристаллами вручную, с отделкой перьями.",
+      card_novruz_title:"Новинки к Новрузу", card_novruz_desc:"Для сезона Новруз готовятся новые изделия — скоро на сайте.",
+      badge_soon:"Скоро", btn_inquire:"Узнать подробнее", btn_notify:"Уведомить меня", badge_preview:"Превью",
+      coll1_title:"Коллекция «Зимний сад»", coll1_desc:"Праздничное сочетание бисерного рождественского украшения и ботанической броши — для ёлки и для воротника.", coll1_includes:"Состав: Рождественское украшение + Брошь из бисера",
+      coll2_title:"Коллекция «Каспийские ночи»", coll2_desc:"Вечерний дуэт: жемчужный клатч и брошь с кристаллами — для вечеров у моря.", coll2_includes:"Состав: Жемчужный клатч + Брошь из бисера",
+      coll3_title:"Коллекция «Новруз. Цветение»", coll3_desc:"Превью к сезону Новруз — новые сезонные изделия в паре с фирменной брошью.", coll3_includes:"Состав: Новинка к Новрузу + Брошь из бисера",
+      wa_inquire_christmas:"Здравствуйте, AMILARY! Меня интересует Рождественское украшение.",
+      wa_inquire_brooch:"Здравствуйте, AMILARY! Меня интересует Брошь из бисера.",
+      wa_inquire_clutch:"Здравствуйте, AMILARY! Меня интересует Жемчужный клатч.",
+      wa_notify_novruz:"Здравствуйте, AMILARY! Пожалуйста, сообщите мне о старте продаж к Новрузу.",
+      wa_inquire_collection1:"Здравствуйте, AMILARY! Меня интересует коллекция «Зимний сад».",
+      wa_inquire_collection2:"Здравствуйте, AMILARY! Меня интересует коллекция «Каспийские ночи».",
+      wa_inquire_collection3:"Здравствуйте, AMILARY! Пожалуйста, сообщите мне о коллекции «Новруз. Цветение».",
+      coll1_insp:"Собраны вместе по одной причине: оба любимы на Рождество за блеск — на ёлке и на воротнике.",
+      coll2_insp:"Собраны для вечеров, где нужна и сумка, и завершающий штрих — отблеск тёмных вод Каспия в обоих.",
+      coll3_insp:"Превью-пара к весне — новая сезонная работа рядом с брошью, с которой начались ботанические мотивы AMILARY.",
+      inspiration_label:"Источник вдохновения",
+      insp_christmas:"Вдохновлено тихими зимними вечерами в Баку — ветками сосны, освещёнными фонарями, и тишиной перед Новым годом.",
+      insp_brooch:"Вдохновлено орхидеями и бабочками, которые появляются каждую весну в садах Абшерона.",
+      insp_clutch:"Вдохновлено Каспием в сумерках — тёмной водой, рассеянным светом и шармом ушедшей эпохи.",
+      slide_caption_1:"Вид спереди", slide_caption_2:"Деталь крупным планом", slide_caption_3:"Процесс создания", slide_label:"Слайд",
+      atelier_kicker:"Как это делается", atelier_heading:"Вручную, от начала до конца",
+      atelier_body:"AMILARY — это мастерская одного человека: каждая брошь, сумка и украшение расшиваются вручную, поэтому в каждый сезон создаётся ограниченное количество изделий. Пожалуйста, учитывайте время на изготовление — результат того стоит.",
+      feature1:"Вышито бисером вручную в Баку", feature2:"Изготовление на заказ", feature3:"Ограниченная сезонная партия",
+      custom_kicker:"На заказ", custom_heading:"Оформить индивидуальный заказ", custom_sub:"Расскажите, что вы хотите заказать — мы ответим в WhatsApp.",
+      step1:"Расскажите, какое изделие и к какому случаю вы хотите.", step2:"Мы ответим в WhatsApp с вариантами и сроками.", step3:"Ваше изделие вышивается вручную специально для вас.",
+      label_name:"Ваше имя", label_interest:"Интересует", label_message:"Опишите ваш заказ",
+      opt_brooch:"Брошь из бисера", opt_bag:"Жемчужный клатч", opt_ornament:"Рождественское украшение", opt_other:"Другое",
+      submit_whatsapp:"Отправить через WhatsApp", form_note:"Откроется WhatsApp с заполненными данными — ничего не отправится, пока вы сами не нажмёте отправить.",
+      contact_heading:"Связаться с нами", contact_sub:"По вопросам заказов и индивидуальных изделий — пишите напрямую.",
+      direct_contact_label:"Прямой контакт", owner_name_placeholder:"[Имя владельца]",
+      whatsapp_label:"WhatsApp", location:"Баку, Азербайджан",
+      footer_rights:"Все изделия изготавливаются вручную на заказ.",
+      wa_greeting:"Здравствуйте, AMILARY! Меня зовут", wa_interest:"Меня интересует:", wa_message:"Сообщение:"
+    }
+  };
+
+  var currentLang = "en";
+
+  function applyLang(lang){
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    var t = dict[lang];
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var key = el.getAttribute("data-i18n");
+      if (t[key] !== undefined) el.textContent = t[key];
+    });
+    document.querySelectorAll(".lang-switch button").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+    });
+    updateWhatsappLinks();
+    if (modal.classList.contains("open") && currentModalWaKey) {
+      document.getElementById("modalInquire").setAttribute("href", buildWaLink(t[currentModalWaKey]));
+    }
+  }
+
+  function buildWaLink(prefill){
+    var base = "https://wa.me/" + WHATSAPP_NUMBER;
+    if (prefill) base += "?text=" + encodeURIComponent(prefill);
+    return base;
+  }
+
+  function updateWhatsappLinks(){
+    var t = dict[currentLang];
+    document.querySelectorAll(".whatsapp-link").forEach(function(a){
+      if (a.closest("#orderForm")) return;
+      var key = a.getAttribute("data-wa-key");
+      a.setAttribute("href", buildWaLink(key ? t[key] : null));
+    });
+  }
+
+  document.querySelectorAll(".lang-switch button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      location.hash = "lang=" + btn.getAttribute("data-lang");
+      location.reload();
+    });
+  });
+
+  var menuToggle = document.getElementById("menuToggle");
+  var mobileMenu = document.getElementById("mobileMenu");
+  menuToggle.addEventListener("click", function(){
+    var open = mobileMenu.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  });
+  mobileMenu.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){ mobileMenu.classList.remove("open"); menuToggle.setAttribute("aria-expanded","false"); });
+  });
+
+  var viewTabs = document.querySelectorAll(".view-tab");
+  var singlesPanel = document.getElementById("singlesPanel");
+  var collectionsPanel = document.getElementById("collectionsPanel");
+  viewTabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      viewTabs.forEach(function(t){ t.classList.remove("active"); t.setAttribute("aria-pressed","false"); });
+      tab.classList.add("active"); tab.setAttribute("aria-pressed","true");
+      var view = tab.getAttribute("data-view");
+      singlesPanel.hidden = view !== "singles";
+      collectionsPanel.hidden = view !== "collections";
+    });
+  });
+
+  var revealEls = document.querySelectorAll(".reveal-left");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("is-visible"); });
+  }
+  // ---- Product modal ----
+  var PRODUCT_ICONS = {
+    christmas: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M32 6v8"/><circle cx="32" cy="34" r="18"/><path d="M32 22v24M20 34h24"/></svg>',
+    brooch: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M32 10c6 4 10 10 10 16a10 10 0 0 1-20 0c0-6 4-12 10-16Z"/><path d="M16 30c-5 2-9 7-9 13a9 9 0 0 0 18 0c0-5-3-10-9-13Z"/><path d="M48 30c5 2 9 7 9 13a9 9 0 0 1-18 0c0-5 3-10 9-13Z"/><circle cx="32" cy="34" r="4"/></svg>',
+    clutch: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 28c0-8 8-14 18-14s18 6 18 14v20a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V28Z"/><path d="M24 28a8 8 0 0 1 16 0"/></svg>',
+    novruz: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M32 8c-6 9-14 15-14 26a14 14 0 0 0 28 0c0-11-8-17-14-26Z"/></svg>'
+  };
+  var INSP_KEY = { christmas:"insp_christmas", brooch:"insp_brooch", clutch:"insp_clutch" };
+  var PRODUCT_WA_KEY = { christmas:"wa_inquire_christmas", brooch:"wa_inquire_brooch", clutch:"wa_inquire_clutch" };
+  var COLLECTION_DATA = {
+    collection1: { items: ["christmas", "brooch"], inspKey: "coll1_insp", waKey: "wa_inquire_collection1" },
+    collection2: { items: ["clutch", "brooch"], inspKey: "coll2_insp", waKey: "wa_inquire_collection2" },
+    collection3: { items: ["novruz", "brooch"], inspKey: "coll3_insp", waKey: "wa_inquire_collection3" }
+  };
+
+  var modal = document.getElementById("productModal");
+  var track = document.getElementById("slideTrack");
+  var dotsWrap = document.getElementById("slideDots");
+  var currentSlide = 0;
+  var autoplayTimer = null;
+  var modalTrigger = null;
+  var currentModalWaKey = null;
+
+  function getFocusable(container){
+    return Array.prototype.slice.call(container.querySelectorAll(
+      'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+    ));
+  }
+  function trapFocus(e){
+    if (e.key !== "Tab") return;
+    var focusable = getFocusable(modal.querySelector(".modal-box"));
+    if (!focusable.length) return;
+    var first = focusable[0], last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault(); last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault(); first.focus();
+    }
+  }
+
+  function buildSlides(productId){
+    track.innerHTML = "";
+    dotsWrap.innerHTML = "";
+    var t = dict[currentLang];
+    var captions = [t.slide_caption_1, t.slide_caption_2, t.slide_caption_3];
+    captions.forEach(function(cap, i){
+      var slide = document.createElement("div");
+      slide.className = "modal-slide";
+      slide.innerHTML = '<div class="modal-slide-art">' + PRODUCT_ICONS[productId] + '</div><span class="modal-slide-caption">' + cap + '</span>';
+      track.appendChild(slide);
+      var dot = document.createElement("button");
+      dot.className = "modal-dot";
+      dot.type = "button";
+      dot.setAttribute("aria-label", t.slide_label + " " + (i + 1));
+      dot.addEventListener("click", function(){ showSlide(i); restartAutoplay(); });
+      dotsWrap.appendChild(dot);
+    });
+  }
+  function buildCollectionSlides(items){
+    track.innerHTML = "";
+    dotsWrap.innerHTML = "";
+    var t = dict[currentLang];
+    items.forEach(function(itemId, i){
+      var slide = document.createElement("div");
+      slide.className = "modal-slide";
+      var caption = t["card_" + itemId + "_title"];
+      slide.innerHTML = '<div class="modal-slide-art">' + PRODUCT_ICONS[itemId] + '</div><span class="modal-slide-caption">' + caption + '</span>';
+      track.appendChild(slide);
+      var dot = document.createElement("button");
+      dot.className = "modal-dot";
+      dot.type = "button";
+      dot.setAttribute("aria-label", t.slide_label + " " + (i + 1));
+      dot.addEventListener("click", function(){ showSlide(i); restartAutoplay(); });
+      dotsWrap.appendChild(dot);
+    });
+  }
+  function showSlide(i){
+    var total = track.children.length;
+    currentSlide = ((i % total) + total) % total;
+    track.style.transform = "translateX(-" + (currentSlide * 100) + "%)";
+    dotsWrap.querySelectorAll(".modal-dot").forEach(function(d, idx){
+      var isActive = idx === currentSlide;
+      d.classList.toggle("active", isActive);
+      d.setAttribute("aria-current", isActive ? "true" : "false");
+    });
+  }
+  function startAutoplay(){
+    stopAutoplay();
+    autoplayTimer = setInterval(function(){ showSlide(currentSlide + 1); }, 2500);
+  }
+  function stopAutoplay(){ if (autoplayTimer) clearInterval(autoplayTimer); autoplayTimer = null; }
+  function restartAutoplay(){ startAutoplay(); }
+
+  function openModal(productId, title, desc, trigger){
+    document.getElementById("modalTitle").textContent = title;
+    document.getElementById("modalDesc").textContent = desc;
+    document.getElementById("modalInspiration").textContent = dict[currentLang][INSP_KEY[productId]];
+    document.getElementById("modalInquire").setAttribute("href", buildWaLink(dict[currentLang][PRODUCT_WA_KEY[productId]]));
+    buildSlides(productId);
+    showSlide(0);
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    startAutoplay();
+    modalTrigger = trigger || null;
+    currentModalWaKey = PRODUCT_WA_KEY[productId];
+    document.addEventListener("keydown", trapFocus);
+    document.getElementById("modalClose").focus();
+  }
+  function openCollectionModal(collectionId, title, desc, trigger){
+    var data = COLLECTION_DATA[collectionId];
+    document.getElementById("modalTitle").textContent = title;
+    document.getElementById("modalDesc").textContent = desc;
+    document.getElementById("modalInspiration").textContent = dict[currentLang][data.inspKey];
+    document.getElementById("modalInquire").setAttribute("href", buildWaLink(dict[currentLang][data.waKey]));
+    buildCollectionSlides(data.items);
+    showSlide(0);
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    startAutoplay();
+    modalTrigger = trigger || null;
+    currentModalWaKey = data.waKey;
+    document.addEventListener("keydown", trapFocus);
+    document.getElementById("modalClose").focus();
+  }
+  function closeModal(){
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    stopAutoplay();
+    document.removeEventListener("keydown", trapFocus);
+    if (modalTrigger) { modalTrigger.focus(); modalTrigger = null; }
+    currentModalWaKey = null;
+  }
+
+  document.getElementById("arrowPrev").addEventListener("click", function(){ showSlide(currentSlide - 1); restartAutoplay(); });
+  document.getElementById("arrowNext").addEventListener("click", function(){ showSlide(currentSlide + 1); restartAutoplay(); });
+  document.getElementById("modalClose").addEventListener("click", closeModal);
+  modal.addEventListener("click", function(e){ if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
+
+  document.querySelectorAll("#singlesPanel .card[data-product]").forEach(function(card){
+    function activate(e){
+      if (e.target.closest(".btn")) return;
+      var id = card.getAttribute("data-product");
+      var title = card.querySelector("h3").textContent;
+      var desc = card.querySelector(".desc").textContent;
+      openModal(id, title, desc, card);
+    }
+    card.addEventListener("click", activate);
+    card.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+        e.preventDefault();
+        activate(e);
+      }
+    });
+  });
+
+  document.querySelectorAll("#collectionsPanel .card[data-collection]").forEach(function(card){
+    function activate(e){
+      if (e.target.closest(".btn")) return;
+      var id = card.getAttribute("data-collection");
+      var title = card.querySelector("h3").textContent;
+      var desc = card.querySelector(".desc").textContent;
+      openCollectionModal(id, title, desc, card);
+    }
+    card.addEventListener("click", activate);
+    card.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+        e.preventDefault();
+        activate(e);
+      }
+    });
+  });
+
+  document.getElementById("orderForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var t = dict[currentLang];
+    var name = document.getElementById("fName").value.trim();
+    var interestSelect = document.getElementById("fInterest");
+    var interestText = interestSelect.options[interestSelect.selectedIndex].textContent;
+    var message = document.getElementById("fMessage").value.trim();
+    var lines = [
+      t.wa_greeting + " " + name + ".",
+      t.wa_interest + " " + interestText,
+      t.wa_message + " " + message
+    ];
+    window.open(buildWaLink(lines.join("\n")), "_blank", "noopener");
+  });
+
+  var initialLang = "en";
+  var langMatch = location.hash.match(/lang=(en|az|ru)/);
+  if (langMatch) initialLang = langMatch[1];
+  applyLang(initialLang);
+})();
+</script>
+
+</body>
+</html>
