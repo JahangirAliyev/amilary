@@ -1193,7 +1193,11 @@
   });
 
   var revealEls = document.querySelectorAll(".reveal-left");
-  if ("IntersectionObserver" in window) {
+  if (window.matchMedia("(max-width: 880px)").matches) {
+    revealEls.forEach(function(el){
+      el.classList.remove("reveal-left", "delay-1", "delay-2", "delay-3", "delay-4");
+    });
+  } else if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
         if (entry.isIntersecting) {
