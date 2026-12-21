@@ -1187,7 +1187,12 @@
   });
 
   var revealEls = document.querySelectorAll(".reveal-left");
-  if ("IntersectionObserver" in window) {
+  var isNarrowScreen = window.matchMedia("(max-width: 880px)").matches;
+  if (isNarrowScreen) {
+    setTimeout(function(){
+      revealEls.forEach(function(el){ el.classList.add("is-visible"); });
+    }, 200);
+  } else if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
         if (entry.isIntersecting) {
