@@ -22,6 +22,7 @@ const db = getFirestore(app);
 const storage = getStorage(app);
 const functions = getFunctions(app);
 const publishCatalogFn = httpsCallable(functions, "publishCatalog");
+const refreshCatalogFn = httpsCallable(functions, "refreshCatalog");
 
 const LANGS = ["en", "az", "ru"];
 const LABELS = { en: "English", az: "Azərbaycanca", ru: "Русский" };
@@ -168,12 +169,14 @@ async function softDelete(type, id) {
   if (!confirm("Move this to trash? It will be permanently deleted after 30 days, or you can restore it before then.")) return;
   const purgeAfter = Timestamp.fromMillis(Date.now() + 30 * 24 * 60 * 60 * 1000);
   await updateDoc(doc(db, type, id), { deletedAt: serverTimestamp(), purgeAfter });
+  try { await refreshCatalogFn(); } catch (e) { /* next publish will catch up */ }
   await loadAll();
   renderTab();
 }
 
 async function restoreItem(type, id) {
   await updateDoc(doc(db, type, id), { deletedAt: null, purgeAfter: null });
+  try { await refreshCatalogFn(); } catch (e) { /* next publish will catch up */ }
   await loadAll();
   renderTab();
 }

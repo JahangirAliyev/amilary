@@ -74,6 +74,15 @@ exports.publishCatalog = onCall(async (request) => {
   return { ok: true };
 });
 
+// Called after a trash/restore action so the public catalog.json reflects
+// the change immediately, instead of waiting for the next publish or the
+// next day's scheduled purge.
+exports.refreshCatalog = onCall(async (request) => {
+  requireAdmin(request);
+  await regenerateCatalog();
+  return { ok: true };
+});
+
 // Runs daily. Hard-deletes anything soft-deleted past its purgeAfter date,
 // including its Storage photos. Also regenerates the catalog in case
 // anything newly past its purge date was still (incorrectly) published.
