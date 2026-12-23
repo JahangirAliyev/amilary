@@ -409,8 +409,10 @@
     border: 1px solid var(--color-line);
   }
   .card-sketch svg { width: 44%; height: 44%; }
+  .card-sketch img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
   .card h3 { font-size: 1.15rem; }
   .card p.desc { color: var(--color-ink-soft); font-size: 0.92rem; flex-grow: 1; }
+  .card p.price { font-weight: 600; color: var(--color-accent); font-size: 0.95rem; margin: -8px 0 0; }
   .card .btn { align-self: flex-start; }
 
   .collections-grid {
@@ -623,6 +625,7 @@
   }
   .modal-slide-art { width: 48%; color: var(--color-accent); }
   .modal-slide-art svg { width: 100%; height: 100%; }
+  .modal-slide-art img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
   .modal-slide-caption { font-size: 0.82rem; color: var(--color-ink-soft); letter-spacing: 0.04em; text-transform: uppercase; }
   .modal-arrow {
     position: absolute;
@@ -755,101 +758,9 @@
       <button type="button" class="view-tab" data-view="collections" aria-pressed="false" data-i18n="tab_collections">Collections</button>
     </div>
 
-    <div class="shop-grid" id="singlesPanel">
-      <div class="card" data-product="christmas" role="button" tabindex="0">
-        <div class="card-sketch">
-          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <path d="M32 6v8"/>
-            <circle cx="32" cy="34" r="18"/>
-            <path d="M32 22v24M20 34h24"/>
-          </svg>
-        </div>
-        <h3 data-i18n="card_christmas_title">Christmas Ornament</h3>
-        <p class="desc" data-i18n="card_christmas_desc">A beaded bauble or tree trimming, available each holiday season.</p>
-        <a class="btn btn-outline btn-small whatsapp-link" href="#" target="_blank" rel="noopener" data-wa-key="wa_inquire_christmas" data-i18n="btn_inquire">Inquire</a>
-      </div>
+    <div class="shop-grid" id="singlesPanel"></div>
 
-      <div class="card" data-product="brooch" role="button" tabindex="0">
-        <div class="card-sketch">
-          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <path d="M32 10c6 4 10 10 10 16a10 10 0 0 1-20 0c0-6 4-12 10-16Z"/>
-            <path d="M16 30c-5 2-9 7-9 13a9 9 0 0 0 18 0c0-5-3-10-9-13Z"/>
-            <path d="M48 30c5 2 9 7 9 13a9 9 0 0 1-18 0c0-5 3-10 9-13Z"/>
-            <circle cx="32" cy="34" r="4"/>
-          </svg>
-        </div>
-        <h3 data-i18n="card_brooch_title">Beaded Brooch</h3>
-        <p class="desc" data-i18n="card_brooch_desc">A crystal and bead-embroidered brooch in a botanical or butterfly motif.</p>
-        <a class="btn btn-outline btn-small whatsapp-link" href="#" target="_blank" rel="noopener" data-wa-key="wa_inquire_brooch" data-i18n="btn_inquire">Inquire</a>
-      </div>
-
-      <div class="card" data-product="clutch" role="button" tabindex="0">
-        <div class="card-sketch">
-          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <path d="M14 28c0-8 8-14 18-14s18 6 18 14v20a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V28Z"/>
-            <path d="M24 28a8 8 0 0 1 16 0"/>
-            <circle cx="20" cy="36" r="1.4" fill="currentColor" stroke="none"/>
-            <circle cx="28" cy="40" r="1.4" fill="currentColor" stroke="none"/>
-            <circle cx="36" cy="36" r="1.4" fill="currentColor" stroke="none"/>
-            <circle cx="44" cy="40" r="1.4" fill="currentColor" stroke="none"/>
-          </svg>
-        </div>
-        <h3 data-i18n="card_clutch_title">Pearl Clutch</h3>
-        <p class="desc" data-i18n="card_clutch_desc">A hand-beaded pearl and crystal evening bag, finished with feather trim.</p>
-        <a class="btn btn-outline btn-small whatsapp-link" href="#" target="_blank" rel="noopener" data-wa-key="wa_inquire_clutch" data-i18n="btn_inquire">Inquire</a>
-      </div>
-
-      <div class="card card-soon">
-        <span class="badge-soon" data-i18n="badge_soon">Coming Soon</span>
-        <div class="card-sketch">
-          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <path d="M32 8c-6 9-14 15-14 26a14 14 0 0 0 28 0c0-11-8-17-14-26Z"/>
-          </svg>
-        </div>
-        <h3 data-i18n="card_novruz_title">New for Novruz</h3>
-        <p class="desc" data-i18n="card_novruz_desc">Fresh designs are in the works for the Novruz season — check back soon.</p>
-        <a class="btn btn-outline btn-small whatsapp-link" href="#" target="_blank" rel="noopener" data-wa-key="wa_notify_novruz" data-i18n="btn_notify">Notify Me</a>
-      </div>
-    </div>
-
-    <div class="collections-grid" id="collectionsPanel" hidden>
-      <div class="card" data-collection="collection1" role="button" tabindex="0">
-        <div class="card-sketch">
-          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <path d="M32 6v8"/><circle cx="32" cy="34" r="18"/><path d="M32 22v24M20 34h24"/>
-          </svg>
-        </div>
-        <h3 data-i18n="coll1_title">Winter Garden Collection</h3>
-        <p class="desc" data-i18n="coll1_desc">A festive pairing of a beaded Christmas ornament and a botanical brooch — for the tree and the collar alike.</p>
-        <p class="collection-includes" data-i18n="coll1_includes">Includes: Christmas Ornament + Beaded Brooch</p>
-        <a class="btn btn-outline btn-small whatsapp-link" href="#" target="_blank" rel="noopener" data-wa-key="wa_inquire_collection1" data-i18n="btn_inquire">Inquire</a>
-      </div>
-
-      <div class="card" data-collection="collection2" role="button" tabindex="0">
-        <div class="card-sketch">
-          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <path d="M14 28c0-8 8-14 18-14s18 6 18 14v20a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V28Z"/><path d="M24 28a8 8 0 0 1 16 0"/>
-          </svg>
-        </div>
-        <h3 data-i18n="coll2_title">Caspian Nights Collection</h3>
-        <p class="desc" data-i18n="coll2_desc">An evening edit: a pearl clutch paired with a crystal brooch, for nights by the water.</p>
-        <p class="collection-includes" data-i18n="coll2_includes">Includes: Pearl Clutch + Beaded Brooch</p>
-        <a class="btn btn-outline btn-small whatsapp-link" href="#" target="_blank" rel="noopener" data-wa-key="wa_inquire_collection2" data-i18n="btn_inquire">Inquire</a>
-      </div>
-
-      <div class="card card-soon" data-collection="collection3" role="button" tabindex="0">
-        <span class="badge-soon" data-i18n="badge_preview">Preview</span>
-        <div class="card-sketch">
-          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <path d="M32 8c-6 9-14 15-14 26a14 14 0 0 0 28 0c0-11-8-17-14-26Z"/>
-          </svg>
-        </div>
-        <h3 data-i18n="coll3_title">Novruz Bloom Collection</h3>
-        <p class="desc" data-i18n="coll3_desc">A preview edit for the Novruz season, pairing new seasonal pieces with a signature brooch.</p>
-        <p class="collection-includes" data-i18n="coll3_includes">Includes: New for Novruz + Beaded Brooch</p>
-        <a class="btn btn-outline btn-small whatsapp-link" href="#" target="_blank" rel="noopener" data-wa-key="wa_inquire_collection3" data-i18n="btn_notify">Notify Me</a>
-      </div>
-    </div>
+    <div class="collections-grid" id="collectionsPanel" hidden></div>
   </div>
 </section>
 
@@ -971,7 +882,7 @@
 </div>
 
 <script>
-(function(){
+(async function(){
   var WHATSAPP_NUMBER = "994000000000"; // placeholder — not a real line
   if ("scrollRestoration" in history) { history.scrollRestoration = "manual"; }
 
@@ -1202,19 +1113,93 @@
     revealEls.forEach(function(el){ el.classList.add("is-visible"); });
   }
   // ---- Product modal ----
-  var PRODUCT_ICONS = {
-    christmas: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M32 6v8"/><circle cx="32" cy="34" r="18"/><path d="M32 22v24M20 34h24"/></svg>',
-    brooch: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M32 10c6 4 10 10 10 16a10 10 0 0 1-20 0c0-6 4-12 10-16Z"/><path d="M16 30c-5 2-9 7-9 13a9 9 0 0 0 18 0c0-5-3-10-9-13Z"/><path d="M48 30c5 2 9 7 9 13a9 9 0 0 1-18 0c0-5 3-10 9-13Z"/><circle cx="32" cy="34" r="4"/></svg>',
-    clutch: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 28c0-8 8-14 18-14s18 6 18 14v20a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V28Z"/><path d="M24 28a8 8 0 0 1 16 0"/></svg>',
-    novruz: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M32 8c-6 9-14 15-14 26a14 14 0 0 0 28 0c0-11-8-17-14-26Z"/></svg>'
-  };
-  var INSP_KEY = { christmas:"insp_christmas", brooch:"insp_brooch", clutch:"insp_clutch" };
-  var PRODUCT_WA_KEY = { christmas:"wa_inquire_christmas", brooch:"wa_inquire_brooch", clutch:"wa_inquire_clutch" };
-  var COLLECTION_DATA = {
-    collection1: { items: ["christmas", "brooch"], inspKey: "coll1_insp", waKey: "wa_inquire_collection1" },
-    collection2: { items: ["clutch", "brooch"], inspKey: "coll2_insp", waKey: "wa_inquire_collection2" },
-    collection3: { items: ["novruz", "brooch"], inspKey: "coll3_insp", waKey: "wa_inquire_collection3" }
-  };
+  // Catalog content (products/collections) now comes from the admin
+  // backend's published catalog.json, not from hardcoded markup, so edits
+  // made in the admin app appear here without touching this file.
+  var CATALOG_URL = "https://firebasestorage.googleapis.com/v0/b/amilary-e6a61.firebasestorage.app/o/catalog%2Fcatalog.json?alt=media";
+  var PLACEHOLDER_ICON = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M32 8c-6 9-14 15-14 26a14 14 0 0 0 28 0c0-11-8-17-14-26Z"/></svg>';
+
+  function iconFor(photos){
+    if (photos && photos.length) return '<img src="' + photos[0] + '" alt="" loading="lazy">';
+    return PLACEHOLDER_ICON;
+  }
+  function escHtml(s){
+    var d = document.createElement("div");
+    d.textContent = s == null ? "" : String(s);
+    return d.innerHTML;
+  }
+
+  var singlesPanelEl = document.getElementById("singlesPanel");
+  var collectionsPanelEl = document.getElementById("collectionsPanel");
+  singlesPanelEl.innerHTML = '<p class="muted">Loading…</p>';
+
+  var catalog = { products: [], collections: [] };
+  try {
+    var catalogResp = await fetch(CATALOG_URL, { cache: "no-store" });
+    if (catalogResp.ok) catalog = await catalogResp.json();
+  } catch (e) {
+    // Network hiccup — panels render empty rather than crash the page.
+  }
+
+  var PRODUCT_ICONS = {};
+  var INSP_KEY = {};
+  var PRODUCT_WA_KEY = {};
+  var COLLECTION_DATA = {};
+
+  ["en", "az", "ru"].forEach(function(lang){
+    catalog.products.forEach(function(p){
+      dict[lang]["card_" + p.id + "_title"] = (p.name && p.name[lang]) || "";
+      dict[lang]["card_" + p.id + "_desc"] = (p.description && p.description[lang]) || "";
+      dict[lang]["insp_item_" + p.id] = (p.inspiration && p.inspiration[lang]) || "";
+      dict[lang]["wa_item_" + p.id] = (p.waMessage && p.waMessage[lang]) || "";
+    });
+    catalog.collections.forEach(function(c){
+      dict[lang]["coll_" + c.id + "_title"] = (c.name && c.name[lang]) || "";
+      dict[lang]["coll_" + c.id + "_desc"] = (c.description && c.description[lang]) || "";
+      dict[lang]["coll_" + c.id + "_includes"] = (c.includesText && c.includesText[lang]) || "";
+      dict[lang]["insp_item_" + c.id] = (c.description && c.description[lang]) || "";
+      dict[lang]["wa_item_" + c.id] = (c.waMessage && c.waMessage[lang]) || "";
+    });
+  });
+
+  var singlesHtml = "";
+  catalog.products.forEach(function(p){
+    PRODUCT_ICONS[p.id] = iconFor(p.photos);
+    INSP_KEY[p.id] = "insp_item_" + p.id;
+    PRODUCT_WA_KEY[p.id] = "wa_item_" + p.id;
+    var isSoon = p.status === "coming_soon";
+    var priceHtml = (!isSoon && p.price) ? '<p class="price">' + escHtml(p.price) + "</p>" : "";
+    singlesHtml +=
+      '<div class="card' + (isSoon ? " card-soon" : "") + '" data-product="' + p.id + '" role="button" tabindex="0">' +
+        (isSoon ? '<span class="badge-soon" data-i18n="badge_soon">Coming Soon</span>' : "") +
+        '<div class="card-sketch">' + PRODUCT_ICONS[p.id] + "</div>" +
+        '<h3 data-i18n="card_' + p.id + '_title"></h3>' +
+        '<p class="desc" data-i18n="card_' + p.id + '_desc"></p>' +
+        priceHtml +
+        '<a class="btn btn-outline btn-small whatsapp-link" href="#" target="_blank" rel="noopener" data-wa-key="wa_item_' + p.id + '" data-i18n="' + (isSoon ? "btn_notify" : "btn_inquire") + '"></a>' +
+      "</div>";
+  });
+  singlesPanelEl.innerHTML = singlesHtml;
+
+  var collectionsHtml = "";
+  catalog.collections.forEach(function(c){
+    COLLECTION_DATA[c.id] = {
+      items: c.productIds || [],
+      inspKey: "insp_item_" + c.id,
+      waKey: "wa_item_" + c.id
+    };
+    var isSoon = c.status === "coming_soon";
+    collectionsHtml +=
+      '<div class="card' + (isSoon ? " card-soon" : "") + '" data-collection="' + c.id + '" role="button" tabindex="0">' +
+        (isSoon ? '<span class="badge-soon" data-i18n="badge_preview">Preview</span>' : "") +
+        '<div class="card-sketch">' + iconFor(c.photos) + "</div>" +
+        '<h3 data-i18n="coll_' + c.id + '_title"></h3>' +
+        '<p class="desc" data-i18n="coll_' + c.id + '_desc"></p>' +
+        '<p class="collection-includes" data-i18n="coll_' + c.id + '_includes"></p>' +
+        '<a class="btn btn-outline btn-small whatsapp-link" href="#" target="_blank" rel="noopener" data-wa-key="wa_item_' + c.id + '" data-i18n="' + (isSoon ? "btn_notify" : "btn_inquire") + '"></a>' +
+      "</div>";
+  });
+  collectionsPanelEl.innerHTML = collectionsHtml;
 
   var modal = document.getElementById("productModal");
   var track = document.getElementById("slideTrack");

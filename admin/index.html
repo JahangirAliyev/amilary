@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>AMILARY Admin</title>
+<style>
+  :root {
+    --ink: #2b2420;
+    --muted: #8a7f73;
+    --accent: #a8763e;
+    --bg: #faf6f0;
+    --border: #e4dcd0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: var(--bg);
+    color: var(--ink);
+    margin: 0;
+    min-height: 100vh;
+  }
+  h1, h2, h3, h4 { font-family: Georgia, serif; margin: 0 0 0.5em; }
+  .muted { color: var(--muted); font-size: 0.9em; }
+  .btn {
+    font-family: inherit;
+    font-size: 0.95em;
+    padding: 0.5em 1em;
+    border-radius: 4px;
+    border: 1px solid var(--accent);
+    background: #fff;
+    color: var(--accent);
+    cursor: pointer;
+    margin: 0.25em 0.4em 0.25em 0;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-small { font-size: 0.85em; padding: 0.35em 0.75em; }
+  .btn:hover { opacity: 0.85; }
+
+  #login-screen {
+    max-width: 380px;
+    margin: 10vh auto;
+    padding: 2em;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  #login-form label { display: block; margin-bottom: 1em; }
+  #login-form input {
+    width: 100%; padding: 0.5em; margin-top: 0.3em;
+    border: 1px solid var(--border); border-radius: 4px; font-size: 1em;
+  }
+  #login-error { color: #b23b3b; min-height: 1.2em; }
+
+  #app-screen { display: flex; min-height: 100vh; }
+  #app-screen[hidden] { display: none; }
+  nav.sidebar {
+    width: 200px;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    padding: 1.5em 1em;
+    flex-shrink: 0;
+  }
+  nav.sidebar h2 { font-size: 1.1em; }
+  .tab-btn {
+    display: block; width: 100%; text-align: left;
+    background: none; border: none; padding: 0.6em 0.5em;
+    font-family: inherit; font-size: 1em; color: var(--ink);
+    border-radius: 4px; cursor: pointer;
+  }
+  .tab-btn[aria-pressed="true"] { background: var(--bg); font-weight: bold; }
+  #whoami { font-size: 0.8em; color: var(--muted); margin-top: 2em; word-break: break-all; }
+
+  main { flex: 1; padding: 2em; max-width: 900px; }
+
+  .admin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1em; margin-top: 1em; }
+  .admin-item-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 8px;
+    padding: 1em;
+  }
+
+  .edit-form { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 1.5em; }
+  .field-group { margin-bottom: 1.5em; }
+  .lang-row { display: flex; align-items: center; gap: 0.5em; margin-bottom: 0.5em; }
+  .lang-row input[type="text"], .lang-row textarea { flex: 1; padding: 0.4em; border: 1px solid var(--border); border-radius: 4px; font-family: inherit; }
+  .lang-row textarea { min-height: 3em; }
+  select, input[type="text"] { font-family: inherit; font-size: 1em; }
+
+  .photo-list { display: flex; flex-wrap: wrap; gap: 0.75em; margin-bottom: 0.75em; }
+  .photo-thumb { width: 90px; height: 90px; object-fit: cover; border-radius: 4px; display: block; border: 1px solid var(--border); }
+
+  .preview-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+    display: flex; align-items: center; justify-content: center; z-index: 999;
+  }
+  .preview-box { background: #fff; padding: 2em; border-radius: 8px; max-width: 360px; }
+
+  /* Minimal reproduction of public-site card classes so previews look right */
+  .card { border: 1px solid var(--border); border-radius: 8px; padding: 1em; position: relative; }
+  .card-sketch { height: 160px; background: #f1ece3; border-radius: 4px; margin-bottom: 0.75em; overflow: hidden; }
+  .card-sketch img { width: 100%; height: 100%; object-fit: cover; }
+  .card-sketch-empty { width: 100%; height: 100%; }
+  .card-soon { opacity: 0.85; }
+  .badge-soon { position: absolute; top: 0.75em; right: 0.75em; background: var(--accent); color: #fff; font-size: 0.75em; padding: 0.2em 0.6em; border-radius: 10px; }
+  .desc { font-size: 0.9em; }
+  .collection-includes { font-size: 0.85em; color: var(--muted); }
+  .price { font-weight: bold; }
+  .whatsapp-link { display: inline-block; }
+</style>
+</head>
+<body>
+
+<div id="login-screen">
+  <h1>AMILARY Admin</h1>
+  <form id="login-form">
+    <label>Email
+      <input type="email" id="login-email" required autocomplete="username">
+    </label>
+    <label>Password
+      <input type="password" id="login-password" required autocomplete="current-password">
+    </label>
+    <p id="login-error" role="alert"></p>
+    <button type="submit" class="btn btn-primary">Sign in</button>
+  </form>
+</div>
+
+<div id="app-screen" hidden>
+  <nav class="sidebar">
+    <h2>AMILARY</h2>
+    <button class="tab-btn" data-tab="products" aria-pressed="true">Products</button>
+    <button class="tab-btn" data-tab="collections" aria-pressed="false">Collections</button>
+    <button class="tab-btn" data-tab="trash" aria-pressed="false">Trash</button>
+    <button id="logout-btn" class="btn btn-outline btn-small" style="margin-top:2em;">Sign out</button>
+    <div id="whoami"></div>
+  </nav>
+  <main id="main-content"></main>
+</div>
+
+<script type="module" src="admin.js"></script>
+</body>
+</html>
