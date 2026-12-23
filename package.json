@@ -1,0 +1,13 @@
+{
+  "name": "amilary-admin-scripts",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Local Admin SDK scripts for the AMILARY admin backend (not deployed anywhere).",
+  "scripts": {
+    "seed": "node scripts/seed-catalog.js",
+    "manage-admins": "node scripts/manage-admins.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0"
+  }
+}
