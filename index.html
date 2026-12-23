@@ -1327,7 +1327,7 @@
     document.getElementById("modalDesc").textContent = desc;
     document.getElementById("modalInspiration").textContent = dict[currentLang][data.inspKey];
     document.getElementById("modalInquire").setAttribute("href", buildWaLink(dict[currentLang][data.waKey]));
-    buildCollectionSlides(data.items);
+    buildCollectionSlides(data.slides);
     showSlide(0);
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
