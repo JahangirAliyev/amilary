@@ -117,10 +117,6 @@
     white-space: nowrap;
   }
   .logo img { height: 64px; width: auto; display: block; background: #ffffff; }
-  :root[data-theme="dark"] .logo img { background: transparent; filter: invert(1); }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .logo img { background: transparent; filter: invert(1); }
-  }
   nav.links {
     display: flex;
     gap: 28px;
@@ -318,10 +314,6 @@
     width: 82%;
   }
   .story-panel .logo-mark img { width: 100%; height: auto; display: block; background: #ffffff; }
-  :root[data-theme="dark"] .story-panel .logo-mark img { background: transparent; filter: invert(1); }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .story-panel .logo-mark img { background: transparent; filter: invert(1); }
-  }
   .story h2 { font-size: clamp(1.8rem, 3.2vw, 2.4rem); margin: 10px 0 18px; }
   .story-copy p.body-text { color: var(--color-ink-soft); font-size: 1.02rem; max-width: 58ch; margin-bottom: 14px; }
   .story-copy p.body-text:last-child { margin-bottom: 0; }
@@ -407,6 +399,7 @@
   }
   .card-sketch {
     aspect-ratio: 1 / 0.82;
+    max-height: min(420px, 46vh);
     border-radius: 12px;
     background:
       repeating-linear-gradient(135deg, color-mix(in srgb, var(--color-bg) 10%, transparent) 0 2px, transparent 2px 14px),
@@ -691,7 +684,6 @@
     .shop-grid { grid-template-columns: 1fr; }
     .collections-grid { grid-template-columns: 1fr; }
     .hero-inner { padding: 88px 20px 72px; }
-    .card-sketch { aspect-ratio: 1 / 0.62; }
   }
 </style>
 </head>
