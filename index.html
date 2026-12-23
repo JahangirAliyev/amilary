@@ -289,32 +289,29 @@
 
   /* ---------- Story (compact left-to-right reveal) ---------- */
   .story .wrap {
-    display: grid;
-    grid-template-columns: 0.85fr 1.15fr;
-    gap: 56px;
+    display: flex;
+    flex-direction: column;
     align-items: center;
+    gap: 36px;
   }
-  .story-visual { display: flex; flex-direction: column; gap: 18px; }
+  .story-visual { display: flex; justify-content: center; width: 100%; max-width: 100%; }
   .story-panel {
-    aspect-ratio: 4 / 5;
-    border-radius: 20px;
-    border: 1px solid var(--color-line);
-    background:
-      radial-gradient(circle at 25% 20%, color-mix(in srgb, var(--color-bg) 30%, transparent) 0, transparent 60%),
-      linear-gradient(145deg, var(--color-panel-strong), var(--color-panel));
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
-    overflow: hidden;
+    max-width: 100%;
   }
   .story-panel .logo-mark {
     opacity: 0.95;
     position: relative;
     display: block;
-    width: 85%;
+    width: min(70%, 380px);
+    max-width: 100%;
+    margin: 0 auto;
   }
   .story-panel .logo-mark img { width: 100%; height: auto; display: block; background: #ffffff; }
+  .story-copy { width: 100%; max-width: 640px; margin: 0 auto; }
   .story h2 { font-size: clamp(1.8rem, 3.2vw, 2.4rem); margin: 10px 0 18px; }
   .story-copy p.body-text { color: var(--color-ink-soft); font-size: 1.02rem; max-width: 58ch; margin-bottom: 14px; }
   .story-copy p.body-text:last-child { margin-bottom: 0; }
@@ -678,7 +675,7 @@
     .menu-toggle { display: flex; }
     .shop-grid { grid-template-columns: repeat(2, 1fr); }
     .collections-grid { grid-template-columns: repeat(2, 1fr); }
-    .story .wrap, .custom-wrap { grid-template-columns: 1fr; }
+    .custom-wrap { grid-template-columns: 1fr; }
     .contact-grid { grid-template-columns: 1fr; gap: 28px; }
     .modal-box { grid-template-columns: 1fr; }
   }
