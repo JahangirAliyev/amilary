@@ -127,7 +127,7 @@ function renderListView(container, type) {
     const card = document.createElement("div");
     card.className = "admin-item-card";
     const label = (item.draft && item.draft.name && item.draft.name.en) || "(untitled)";
-    const isPublished = JSON.stringify(item.draft) === JSON.stringify(item.published);
+    const isPublished = deepEqual(item.draft, item.published);
     card.innerHTML =
       "<strong>" + escapeHtml(label) + "</strong>" +
       '<p class="muted">' + (isPublished ? "Published" : "Unpublished changes pending") + "</p>";
@@ -150,6 +150,16 @@ function escapeHtml(s) {
   const d = document.createElement("div");
   d.textContent = s;
   return d.innerHTML;
+}
+
+function deepEqual(a, b) {
+  if (a === b) return true;
+  if (typeof a !== typeof b || a === null || b === null) return false;
+  if (typeof a !== "object") return false;
+  const aKeys = Object.keys(a);
+  const bKeys = Object.keys(b);
+  if (aKeys.length !== bKeys.length) return false;
+  return aKeys.every((k) => deepEqual(a[k], b[k]));
 }
 
 // ---------- Soft delete / restore ----------
