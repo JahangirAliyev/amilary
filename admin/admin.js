@@ -25,16 +25,132 @@ const publishCatalogFn = httpsCallable(functions, "publishCatalog");
 const refreshCatalogFn = httpsCallable(functions, "refreshCatalog");
 
 const LANGS = ["en", "az", "ru"];
-const LABELS = { en: "English", az: "Azərbaycanca", ru: "Русский" };
+
+// Labels used when rendering a live preview, matching the public site's own
+// customer-facing strings for the language currently being edited.
+const CUSTOMER_LABELS = {
+  en: { inquire: "Inquire", notify: "Notify Me", comingSoon: "Coming Soon", preview: "Preview" },
+  az: { inquire: "Sorğu göndər", notify: "Mənə bildir", comingSoon: "Tezliklə", preview: "Önbaxış" },
+  ru: { inquire: "Узнать подробнее", notify: "Уведомить меня", comingSoon: "Скоро", preview: "Превью" }
+};
+
+// All admin-chrome text (not customer-facing content) in the 3 languages.
+const ADMIN_DICT = {
+  en: {
+    nav_products: "Products", nav_collections: "Collections", nav_trash: "Trash", sign_out: "Sign out",
+    add_product: "+ Add product", add_collection: "+ Add collection",
+    edit: "Edit", move_to_trash: "Move to trash", restore: "Restore", delete_forever: "Delete forever now",
+    in_trash: "In trash", published: "Published", unpublished_pending: "Unpublished changes pending",
+    trash_empty: "Trash is empty.",
+    field_name: "Name", field_description: "Short description (shown on the card)",
+    field_inspiration: "Inspiration (longer story)", field_includes: "\u201cIncludes:\u201d text",
+    field_wa_message: "WhatsApp message (prefilled when a customer taps Inquire/Notify)",
+    field_status: "Status", status_available: "Available now", status_coming_soon: "Coming soon",
+    field_price: "Price", field_sale_price: "Sale price (optional)",
+    field_show_sale: "Show this discount on the website",
+    field_photos: "Photos", field_products_included: "Which products are included",
+    field_exclusive_items: "Pieces exclusive to this collection",
+    add_exclusive_item: "+ Add exclusive piece", remove: "Remove",
+    btn_save_draft: "Save draft", btn_preview: "Preview", btn_publish: "Save & Publish", btn_cancel: "Cancel",
+    btn_close_preview: "Close preview",
+    preview_note: "This is how it will look to customers in this language:",
+    login_email: "Email", login_password: "Password", sign_in: "Sign in",
+    login_failed_prefix: "Sign-in failed: ", not_admin_error: "This account is not an AMILARY admin.",
+    confirm_trash: "Move this to trash? It will be permanently deleted after 30 days, or you can restore it before then.",
+    confirm_delete_forever: "Delete this permanently right now? This cannot be undone.",
+    draft_saved: "Draft saved.", publish_success: "Published \u2014 it's now live on the site.",
+    publish_failed_prefix: "Publish failed: ",
+    role_content_admin: "content admin", role_super_admin: "super admin"
+  },
+  az: {
+    nav_products: "Məhsullar", nav_collections: "Kolleksiyalar", nav_trash: "Zibil qutusu", sign_out: "Çıxış",
+    add_product: "+ Məhsul əlavə et", add_collection: "+ Kolleksiya əlavə et",
+    edit: "Redaktə et", move_to_trash: "Zibilə at", restore: "Bərpa et", delete_forever: "Həmişəlik sil",
+    in_trash: "Zibil qutusunda", published: "Dərc edilib", unpublished_pending: "Dərc edilməmiş dəyişikliklər var",
+    trash_empty: "Zibil qutusu boşdur.",
+    field_name: "Ad", field_description: "Qısa təsvir (kartda göstərilir)",
+    field_inspiration: "İlham mənbəyi (uzun hekayə)", field_includes: "\u201cDaxildir:\u201d mətni",
+    field_wa_message: "WhatsApp mesajı (müştəri Sorğu/Bildir düyməsini basanda qabaqcadan doldurulur)",
+    field_status: "Status", status_available: "Hazırda mövcuddur", status_coming_soon: "Tezliklə",
+    field_price: "Qiymət", field_sale_price: "Endirimli qiymət (istəyə bağlı)",
+    field_show_sale: "Bu endirimi saytda göstər",
+    field_photos: "Fotolar", field_products_included: "Hansı məhsullar daxildir",
+    field_exclusive_items: "Yalnız bu kolleksiyaya məxsus məhsullar",
+    add_exclusive_item: "+ Məxsusi məhsul əlavə et", remove: "Sil",
+    btn_save_draft: "Qaralamanı saxla", btn_preview: "Önbaxış", btn_publish: "Saxla və dərc et", btn_cancel: "Ləğv et",
+    btn_close_preview: "Önbaxışı bağla",
+    preview_note: "Müştərilər bu dildə bunu belə görəcək:",
+    login_email: "E-poçt", login_password: "Şifrə", sign_in: "Daxil ol",
+    login_failed_prefix: "Daxil olma uğursuz oldu: ", not_admin_error: "Bu hesab AMILARY admini deyil.",
+    confirm_trash: "Bu zibilə atılsın? 30 gündən sonra həmişəlik silinəcək, amma bu müddətdə bərpa edə bilərsiniz.",
+    confirm_delete_forever: "Bu həmişəlik silinsin? Bu geri qaytarıla bilməz.",
+    draft_saved: "Qaralama saxlanıldı.", publish_success: "Dərc edildi \u2014 artıq saytda canlıdır.",
+    publish_failed_prefix: "Dərc etmə uğursuz oldu: ",
+    role_content_admin: "məzmun admini", role_super_admin: "baş admin"
+  },
+  ru: {
+    nav_products: "Товары", nav_collections: "Коллекции", nav_trash: "Корзина", sign_out: "Выйти",
+    add_product: "+ Добавить товар", add_collection: "+ Добавить коллекцию",
+    edit: "Редактировать", move_to_trash: "Переместить в корзину", restore: "Восстановить",
+    delete_forever: "Удалить навсегда",
+    in_trash: "В корзине", published: "Опубликовано", unpublished_pending: "Есть неопубликованные изменения",
+    trash_empty: "Корзина пуста.",
+    field_name: "Название", field_description: "Краткое описание (отображается на карточке)",
+    field_inspiration: "Вдохновение (подробная история)", field_includes: "Текст «Состав:»",
+    field_wa_message: "Сообщение WhatsApp (заполняется заранее, когда клиент нажимает «Узнать»/«Уведомить»)",
+    field_status: "Статус", status_available: "Доступно сейчас", status_coming_soon: "Скоро",
+    field_price: "Цена", field_sale_price: "Цена со скидкой (необязательно)",
+    field_show_sale: "Показывать эту скидку на сайте",
+    field_photos: "Фото", field_products_included: "Какие товары входят в состав",
+    field_exclusive_items: "Изделия только для этой коллекции",
+    add_exclusive_item: "+ Добавить эксклюзивное изделие", remove: "Удалить",
+    btn_save_draft: "Сохранить черновик", btn_preview: "Предпросмотр", btn_publish: "Сохранить и опубликовать",
+    btn_cancel: "Отмена", btn_close_preview: "Закрыть предпросмотр",
+    preview_note: "Так это увидят клиенты на этом языке:",
+    login_email: "Эл. почта", login_password: "Пароль", sign_in: "Войти",
+    login_failed_prefix: "Не удалось войти: ", not_admin_error: "Этот аккаунт не является администратором AMILARY.",
+    confirm_trash: "Переместить в корзину? Будет удалено навсегда через 30 дней, до этого можно восстановить.",
+    confirm_delete_forever: "Удалить это навсегда прямо сейчас? Это необратимо.",
+    draft_saved: "Черновик сохранён.", publish_success: "Опубликовано \u2014 уже на сайте.",
+    publish_failed_prefix: "Не удалось опубликовать: ",
+    role_content_admin: "контент-администратор", role_super_admin: "супер-администратор"
+  }
+};
+
+let adminLang = localStorage.getItem("amilary_admin_lang") || "en";
+function t(key) { return (ADMIN_DICT[adminLang] && ADMIN_DICT[adminLang][key]) || key; }
+function roleLabel(role) { return role === "super_admin" ? t("role_super_admin") : t("role_content_admin"); }
+
+function applyAdminChrome() {
+  document.querySelectorAll("[data-admin-i18n]").forEach(function (elm) {
+    elm.textContent = t(elm.getAttribute("data-admin-i18n"));
+  });
+  document.querySelectorAll(".lang-switch button").forEach(function (b) {
+    b.setAttribute("aria-pressed", b.getAttribute("data-lang") === adminLang ? "true" : "false");
+  });
+}
 
 const el = (id) => document.getElementById(id);
 const loginScreen = () => el("login-screen");
 const appScreen = () => el("app-screen");
 
-let currentRole = null;
+let currentUserEmail = "";
 let currentTab = "products";
 let allProducts = [];
 let allCollections = [];
+let currentEditContext = null; // { type, id, isNew, existing, draft, docId }
+
+document.querySelectorAll(".lang-switch button").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    adminLang = btn.getAttribute("data-lang");
+    localStorage.setItem("amilary_admin_lang", adminLang);
+    applyAdminChrome();
+    if (el("whoami").dataset.role) el("whoami").textContent = currentUserEmail + " (" + roleLabel(el("whoami").dataset.role) + ")";
+    if (currentEditContext) renderEditFormBody();
+    else renderTab();
+  });
+});
+applyAdminChrome();
 
 // ---------- Auth ----------
 
@@ -46,7 +162,7 @@ el("login-form").addEventListener("submit", async (e) => {
   try {
     await signInWithEmailAndPassword(auth, email, password);
   } catch (err) {
-    el("login-error").textContent = "Sign-in failed: " + (err.message || err.code);
+    el("login-error").textContent = t("login_failed_prefix") + (err.message || err.code);
   }
 });
 
@@ -54,7 +170,6 @@ el("logout-btn").addEventListener("click", () => signOut(auth));
 
 onAuthStateChanged(auth, async (user) => {
   if (!user) {
-    currentRole = null;
     loginScreen().hidden = false;
     appScreen().hidden = true;
     return;
@@ -62,14 +177,15 @@ onAuthStateChanged(auth, async (user) => {
   const tokenResult = await user.getIdTokenResult(true);
   const role = tokenResult.claims.role;
   if (!role || !["content_admin", "super_admin"].includes(role)) {
-    el("login-error").textContent = "This account is not an AMILARY admin.";
+    el("login-error").textContent = t("not_admin_error");
     await signOut(auth);
     return;
   }
-  currentRole = role;
+  currentUserEmail = user.email;
   loginScreen().hidden = true;
   appScreen().hidden = false;
-  el("whoami").textContent = user.email + " (" + role + ")";
+  el("whoami").dataset.role = role;
+  el("whoami").textContent = user.email + " (" + roleLabel(role) + ")";
   await loadAll();
   renderTab();
 });
@@ -94,6 +210,11 @@ function trashedItems() {
   return [...allProducts, ...allCollections].filter((it) => it.deletedAt);
 }
 
+function itemLabel(item) {
+  const name = item.draft && item.draft.name;
+  return (name && (name[adminLang] || name.en)) || "(untitled)";
+}
+
 // ---------- Tabs ----------
 
 document.querySelectorAll(".tab-btn").forEach((btn) => {
@@ -105,6 +226,7 @@ document.querySelectorAll(".tab-btn").forEach((btn) => {
 });
 
 function renderTab() {
+  currentEditContext = null;
   const main = el("main-content");
   main.innerHTML = "";
   if (currentTab === "products" || currentTab === "collections") {
@@ -118,7 +240,7 @@ function renderListView(container, type) {
   const items = liveItems(type);
   const addBtn = document.createElement("button");
   addBtn.className = "btn btn-primary";
-  addBtn.textContent = type === "products" ? "+ Add product" : "+ Add collection";
+  addBtn.textContent = type === "products" ? t("add_product") : t("add_collection");
   addBtn.addEventListener("click", () => openEditForm(type, null));
   container.appendChild(addBtn);
 
@@ -127,18 +249,17 @@ function renderListView(container, type) {
   items.forEach((item) => {
     const card = document.createElement("div");
     card.className = "admin-item-card";
-    const label = (item.draft && item.draft.name && item.draft.name.en) || "(untitled)";
     const isPublished = deepEqual(item.draft, item.published);
     card.innerHTML =
-      "<strong>" + escapeHtml(label) + "</strong>" +
-      '<p class="muted">' + (isPublished ? "Published" : "Unpublished changes pending") + "</p>";
+      "<strong>" + escapeHtml(itemLabel(item)) + "</strong>" +
+      '<p class="muted">' + (isPublished ? t("published") : t("unpublished_pending")) + "</p>";
     const editBtn = document.createElement("button");
     editBtn.className = "btn btn-outline btn-small";
-    editBtn.textContent = "Edit";
+    editBtn.textContent = t("edit");
     editBtn.addEventListener("click", () => openEditForm(type, item.id));
     const delBtn = document.createElement("button");
     delBtn.className = "btn btn-outline btn-small";
-    delBtn.textContent = "Move to trash";
+    delBtn.textContent = t("move_to_trash");
     delBtn.addEventListener("click", () => softDelete(type, item.id));
     card.appendChild(editBtn);
     card.appendChild(delBtn);
@@ -166,7 +287,7 @@ function deepEqual(a, b) {
 // ---------- Soft delete / restore ----------
 
 async function softDelete(type, id) {
-  if (!confirm("Move this to trash? It will be permanently deleted after 30 days, or you can restore it before then.")) return;
+  if (!confirm(t("confirm_trash"))) return;
   const purgeAfter = Timestamp.fromMillis(Date.now() + 30 * 24 * 60 * 60 * 1000);
   await updateDoc(doc(db, type, id), { deletedAt: serverTimestamp(), purgeAfter });
   try { await refreshCatalogFn(); } catch (e) { /* next publish will catch up */ }
@@ -182,16 +303,12 @@ async function restoreItem(type, id) {
 }
 
 async function deleteForever(type, id) {
-  if (!confirm("Delete this permanently right now? This cannot be undone.")) return;
+  if (!confirm(t("confirm_delete_forever"))) return;
   const snap = await getDoc(doc(db, type, id));
   const data = snap.data();
   const photos = (data.draft && data.draft.photos) || [];
   for (const url of photos) {
-    try {
-      await deleteObject(ref(storage, url));
-    } catch (e) {
-      // already gone
-    }
+    try { await deleteObject(ref(storage, url)); } catch (e) { /* already gone */ }
   }
   await deleteDoc(doc(db, type, id));
   await loadAll();
@@ -201,24 +318,23 @@ async function deleteForever(type, id) {
 function renderTrashView(container) {
   const items = trashedItems();
   if (items.length === 0) {
-    container.innerHTML = "<p>Trash is empty.</p>";
+    container.innerHTML = "<p>" + t("trash_empty") + "</p>";
     return;
   }
   const grid = document.createElement("div");
   grid.className = "admin-grid";
   items.forEach((item) => {
     const type = allProducts.includes(item) ? "products" : "collections";
-    const label = (item.draft && item.draft.name && item.draft.name.en) || "(untitled)";
     const card = document.createElement("div");
     card.className = "admin-item-card";
-    card.innerHTML = "<strong>" + escapeHtml(label) + "</strong><p class=\"muted\">In trash</p>";
+    card.innerHTML = "<strong>" + escapeHtml(itemLabel(item)) + '</strong><p class="muted">' + t("in_trash") + "</p>";
     const restoreBtn = document.createElement("button");
     restoreBtn.className = "btn btn-outline btn-small";
-    restoreBtn.textContent = "Restore";
+    restoreBtn.textContent = t("restore");
     restoreBtn.addEventListener("click", () => restoreItem(type, item.id));
     const forgetBtn = document.createElement("button");
     forgetBtn.className = "btn btn-outline btn-small";
-    forgetBtn.textContent = "Delete forever now";
+    forgetBtn.textContent = t("delete_forever");
     forgetBtn.addEventListener("click", () => deleteForever(type, item.id));
     card.appendChild(restoreBtn);
     card.appendChild(forgetBtn);
@@ -229,27 +345,20 @@ function renderTrashView(container) {
 
 // ---------- Edit form ----------
 
+function blankLangMap() { return { en: "", az: "", ru: "" }; }
+
 function blankProduct() {
   return {
-    name: { en: "", az: "", ru: "" },
-    description: { en: "", az: "", ru: "" },
-    inspiration: { en: "", az: "", ru: "" },
-    waMessage: { en: "", az: "", ru: "" },
-    status: "coming_soon",
-    price: null,
-    photos: []
+    name: blankLangMap(), description: blankLangMap(), inspiration: blankLangMap(), waMessage: blankLangMap(),
+    status: "coming_soon", price: null, salePrice: null, showSale: false, photos: []
   };
 }
 
 function blankCollection() {
   return {
-    name: { en: "", az: "", ru: "" },
-    description: { en: "", az: "", ru: "" },
-    includesText: { en: "", az: "", ru: "" },
-    waMessage: { en: "", az: "", ru: "" },
-    productIds: [],
-    status: "coming_soon",
-    photos: []
+    name: blankLangMap(), description: blankLangMap(), includesText: blankLangMap(), waMessage: blankLangMap(),
+    productIds: [], exclusiveItems: [], status: "coming_soon",
+    price: null, salePrice: null, showSale: false, photos: []
   };
 }
 
@@ -257,77 +366,108 @@ function openEditForm(type, id) {
   const isNew = id === null;
   const existing = isNew ? null : (type === "products" ? allProducts : allCollections).find((p) => p.id === id);
   const draft = isNew ? (type === "products" ? blankProduct() : blankCollection()) : JSON.parse(JSON.stringify(existing.draft));
+  // Backfill fields that may be missing on docs created before this schema existed.
+  draft.salePrice = draft.salePrice || null;
+  draft.showSale = !!draft.showSale;
+  draft.photos = draft.photos || [];
+  if (type === "collections") draft.exclusiveItems = draft.exclusiveItems || [];
   const docId = isNew ? doc(collection(db, type)).id : id;
+
+  currentEditContext = { type, id, isNew, existing, draft, docId };
+  renderEditFormBody();
+}
+
+function renderEditFormBody() {
+  const ctx = currentEditContext;
+  if (!ctx) return;
+  const { type, isNew, existing, draft, docId } = ctx;
 
   const main = el("main-content");
   main.innerHTML = "";
   const form = document.createElement("form");
   form.className = "edit-form";
 
-  function langFieldGroup(fieldKey, labelText, multiline) {
+  function singleLangField(fieldKey, labelKey, multiline) {
     const wrap = document.createElement("div");
     wrap.className = "field-group";
     const h = document.createElement("h4");
-    h.textContent = labelText;
+    h.textContent = t(labelKey);
     wrap.appendChild(h);
-    LANGS.forEach((lang) => {
-      const row = document.createElement("label");
-      row.className = "lang-row";
-      row.textContent = LABELS[lang] + ": ";
-      const input = document.createElement(multiline ? "textarea" : "input");
-      if (!multiline) input.type = "text";
-      input.value = (draft[fieldKey] && draft[fieldKey][lang]) || "";
-      input.addEventListener("input", () => {
-        draft[fieldKey] = draft[fieldKey] || {};
-        draft[fieldKey][lang] = input.value;
-      });
-      row.appendChild(input);
-      wrap.appendChild(row);
-    });
+    const input = document.createElement(multiline ? "textarea" : "input");
+    if (!multiline) input.type = "text";
+    draft[fieldKey] = draft[fieldKey] || blankLangMap();
+    input.value = draft[fieldKey][adminLang] || "";
+    input.addEventListener("input", () => { draft[fieldKey][adminLang] = input.value; });
+    wrap.appendChild(input);
     form.appendChild(wrap);
   }
 
-  langFieldGroup("name", "Name");
-  langFieldGroup("description", "Short description (shown on the card)", true);
-  if (type === "products") langFieldGroup("inspiration", "Inspiration (longer story)", true);
-  if (type === "collections") langFieldGroup("includesText", "\"Includes:\" text", false);
-  langFieldGroup("waMessage", "WhatsApp message (prefilled when a customer taps Inquire/Notify)", true);
+  singleLangField("name", "field_name", false);
+  singleLangField("description", "field_description", true);
+  if (type === "products") singleLangField("inspiration", "field_inspiration", true);
+  if (type === "collections") singleLangField("includesText", "field_includes", false);
+  singleLangField("waMessage", "field_wa_message", true);
 
   // Status
   const statusWrap = document.createElement("div");
   statusWrap.className = "field-group";
-  statusWrap.innerHTML = "<h4>Status</h4>";
+  const statusH = document.createElement("h4");
+  statusH.textContent = t("field_status");
+  statusWrap.appendChild(statusH);
   const statusSelect = document.createElement("select");
-  ["available", "coming_soon"].forEach((s) => {
+  [["available", "status_available"], ["coming_soon", "status_coming_soon"]].forEach(([value, labelKey]) => {
     const opt = document.createElement("option");
-    opt.value = s;
-    opt.textContent = s === "available" ? "Available now" : "Coming soon";
-    if (draft.status === s) opt.selected = true;
+    opt.value = value;
+    opt.textContent = t(labelKey);
+    if (draft.status === value) opt.selected = true;
     statusSelect.appendChild(opt);
   });
   statusSelect.addEventListener("change", () => { draft.status = statusSelect.value; });
   statusWrap.appendChild(statusSelect);
   form.appendChild(statusWrap);
 
-  // Price (products only)
-  if (type === "products") {
-    const priceWrap = document.createElement("div");
-    priceWrap.className = "field-group";
-    priceWrap.innerHTML = "<h4>Price</h4>";
-    const priceInput = document.createElement("input");
-    priceInput.type = "text";
-    priceInput.placeholder = "e.g. 45 AZN";
-    priceInput.value = draft.price || "";
-    priceInput.addEventListener("input", () => { draft.price = priceInput.value; });
-    priceWrap.appendChild(priceInput);
-    form.appendChild(priceWrap);
-  }
+  // Price + optional sale (products and collections both)
+  const priceWrap = document.createElement("div");
+  priceWrap.className = "field-group";
+  const priceH = document.createElement("h4");
+  priceH.textContent = t("field_price");
+  priceWrap.appendChild(priceH);
+  const priceInput = document.createElement("input");
+  priceInput.type = "text";
+  priceInput.placeholder = "e.g. 45 AZN";
+  priceInput.value = draft.price || "";
+  priceInput.addEventListener("input", () => { draft.price = priceInput.value; });
+  priceWrap.appendChild(priceInput);
 
-  // Collection product pick-list
+  const saleH = document.createElement("h4");
+  saleH.style.marginTop = "1em";
+  saleH.textContent = t("field_sale_price");
+  priceWrap.appendChild(saleH);
+  const saleInput = document.createElement("input");
+  saleInput.type = "text";
+  saleInput.placeholder = "e.g. 35 AZN";
+  saleInput.value = draft.salePrice || "";
+  saleInput.addEventListener("input", () => { draft.salePrice = saleInput.value; });
+  priceWrap.appendChild(saleInput);
+
+  const showSaleLabel = document.createElement("label");
+  showSaleLabel.className = "lang-row";
+  const showSaleCb = document.createElement("input");
+  showSaleCb.type = "checkbox";
+  showSaleCb.checked = !!draft.showSale;
+  showSaleCb.addEventListener("change", () => { draft.showSale = showSaleCb.checked; });
+  showSaleLabel.appendChild(showSaleCb);
+  showSaleLabel.append(" " + t("field_show_sale"));
+  priceWrap.appendChild(showSaleLabel);
+  form.appendChild(priceWrap);
+
+  // Collection-only: product pick-list + exclusive pieces
   if (type === "collections") {
     const pickWrap = document.createElement("div");
     pickWrap.className = "field-group";
-    pickWrap.innerHTML = "<h4>Which products are included</h4>";
+    const pickH = document.createElement("h4");
+    pickH.textContent = t("field_products_included");
+    pickWrap.appendChild(pickH);
     liveItems("products").forEach((p) => {
       const lbl = document.createElement("label");
       lbl.className = "lang-row";
@@ -343,16 +483,111 @@ function openEditForm(type, id) {
         }
       });
       lbl.appendChild(cb);
-      lbl.append(" " + ((p.draft.name && p.draft.name.en) || p.id));
+      lbl.append(" " + itemLabel(p));
       pickWrap.appendChild(lbl);
     });
     form.appendChild(pickWrap);
+
+    const exclWrap = document.createElement("div");
+    exclWrap.className = "field-group";
+    const exclH = document.createElement("h4");
+    exclH.textContent = t("field_exclusive_items");
+    exclWrap.appendChild(exclH);
+    const exclList = document.createElement("div");
+    exclList.className = "exclusive-list";
+
+    function renderExclusiveList() {
+      exclList.innerHTML = "";
+      (draft.exclusiveItems || []).forEach((item, idx) => {
+        item.name = item.name || blankLangMap();
+        item.photos = item.photos || [];
+
+        const row = document.createElement("div");
+        row.className = "exclusive-item-row";
+
+        const nameInput = document.createElement("input");
+        nameInput.type = "text";
+        nameInput.placeholder = t("field_name");
+        nameInput.value = item.name[adminLang] || "";
+        nameInput.addEventListener("input", () => { item.name[adminLang] = nameInput.value; });
+        row.appendChild(nameInput);
+
+        const photoList = document.createElement("div");
+        photoList.className = "photo-list";
+        function renderExclPhotos() {
+          photoList.innerHTML = "";
+          item.photos.forEach((url, pIdx) => {
+            const thumb = document.createElement("img");
+            thumb.src = url;
+            thumb.className = "photo-thumb";
+            const rm = document.createElement("button");
+            rm.type = "button";
+            rm.textContent = t("remove");
+            rm.className = "btn btn-outline btn-small";
+            rm.addEventListener("click", () => { item.photos.splice(pIdx, 1); renderExclPhotos(); });
+            const cell = document.createElement("div");
+            cell.appendChild(thumb);
+            cell.appendChild(rm);
+            photoList.appendChild(cell);
+          });
+        }
+        renderExclPhotos();
+        row.appendChild(photoList);
+
+        const exclFileInput = document.createElement("input");
+        exclFileInput.type = "file";
+        exclFileInput.accept = "image/*";
+        exclFileInput.multiple = true;
+        exclFileInput.addEventListener("change", async () => {
+          const files = Array.from(exclFileInput.files || []);
+          for (let i = 0; i < files.length; i++) {
+            const file = files[i];
+            const path = "collections/" + docId + "/excl-" + idx + "-" + Date.now() + "-" + i + "-" + file.name;
+            const fileRef = ref(storage, path);
+            await uploadBytes(fileRef, file);
+            const url = await getDownloadURL(fileRef);
+            item.photos.push(url);
+          }
+          renderExclPhotos();
+          exclFileInput.value = "";
+        });
+        row.appendChild(exclFileInput);
+
+        const removeItemBtn = document.createElement("button");
+        removeItemBtn.type = "button";
+        removeItemBtn.textContent = t("remove");
+        removeItemBtn.className = "btn btn-outline btn-small";
+        removeItemBtn.addEventListener("click", () => {
+          draft.exclusiveItems.splice(idx, 1);
+          renderExclusiveList();
+        });
+        row.appendChild(removeItemBtn);
+
+        exclList.appendChild(row);
+      });
+    }
+    renderExclusiveList();
+    exclWrap.appendChild(exclList);
+
+    const addExclBtn = document.createElement("button");
+    addExclBtn.type = "button";
+    addExclBtn.className = "btn btn-outline btn-small";
+    addExclBtn.textContent = t("add_exclusive_item");
+    addExclBtn.addEventListener("click", () => {
+      draft.exclusiveItems = draft.exclusiveItems || [];
+      draft.exclusiveItems.push({ name: blankLangMap(), photos: [] });
+      renderExclusiveList();
+    });
+    exclWrap.appendChild(addExclBtn);
+    form.appendChild(exclWrap);
   }
 
-  // Photo upload
+  // Cover photo(s)
   const photoWrap = document.createElement("div");
   photoWrap.className = "field-group";
-  photoWrap.innerHTML = "<h4>Photos</h4>";
+  const photoH = document.createElement("h4");
+  photoH.textContent = t("field_photos");
+  photoWrap.appendChild(photoH);
   const photoList = document.createElement("div");
   photoList.className = "photo-list";
   function renderPhotoList() {
@@ -363,12 +598,9 @@ function openEditForm(type, id) {
       thumb.className = "photo-thumb";
       const rm = document.createElement("button");
       rm.type = "button";
-      rm.textContent = "Remove";
+      rm.textContent = t("remove");
       rm.className = "btn btn-outline btn-small";
-      rm.addEventListener("click", () => {
-        draft.photos.splice(i, 1);
-        renderPhotoList();
-      });
+      rm.addEventListener("click", () => { draft.photos.splice(i, 1); renderPhotoList(); });
       const cell = document.createElement("div");
       cell.appendChild(thumb);
       cell.appendChild(rm);
@@ -380,15 +612,19 @@ function openEditForm(type, id) {
   const fileInput = document.createElement("input");
   fileInput.type = "file";
   fileInput.accept = "image/*";
+  fileInput.multiple = true;
   fileInput.addEventListener("change", async () => {
-    const file = fileInput.files[0];
-    if (!file) return;
-    const path = "products/" + docId + "/" + Date.now() + "-" + file.name;
-    const fileRef = ref(storage, path);
-    await uploadBytes(fileRef, file);
-    const url = await getDownloadURL(fileRef);
-    draft.photos = draft.photos || [];
-    draft.photos.push(url);
+    const files = Array.from(fileInput.files || []);
+    const prefix = type === "products" ? "products/" : "collections/";
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      const path = prefix + docId + "/" + Date.now() + "-" + i + "-" + file.name;
+      const fileRef = ref(storage, path);
+      await uploadBytes(fileRef, file);
+      const url = await getDownloadURL(fileRef);
+      draft.photos = draft.photos || [];
+      draft.photos.push(url);
+    }
     renderPhotoList();
     fileInput.value = "";
   });
@@ -402,7 +638,7 @@ function openEditForm(type, id) {
   const saveBtn = document.createElement("button");
   saveBtn.type = "button";
   saveBtn.className = "btn btn-outline";
-  saveBtn.textContent = "Save draft";
+  saveBtn.textContent = t("btn_save_draft");
   saveBtn.addEventListener("click", async () => {
     await setDoc(doc(db, type, docId), {
       draft,
@@ -413,20 +649,21 @@ function openEditForm(type, id) {
       updatedAt: serverTimestamp()
     }, { merge: true });
     await loadAll();
-    alert("Draft saved.");
+    alert(t("draft_saved"));
+    currentEditContext = null;
     renderTab();
   });
 
   const previewBtn = document.createElement("button");
   previewBtn.type = "button";
   previewBtn.className = "btn btn-outline";
-  previewBtn.textContent = "Preview";
+  previewBtn.textContent = t("btn_preview");
   previewBtn.addEventListener("click", () => showPreview(type, { id: docId, ...draft }));
 
   const publishBtn = document.createElement("button");
   publishBtn.type = "button";
   publishBtn.className = "btn btn-primary";
-  publishBtn.textContent = "Save & Publish";
+  publishBtn.textContent = t("btn_publish");
   publishBtn.addEventListener("click", async () => {
     await setDoc(doc(db, type, docId), {
       draft,
@@ -437,19 +674,20 @@ function openEditForm(type, id) {
     }, { merge: true });
     try {
       await publishCatalogFn({ type: type === "products" ? "product" : "collection", id: docId });
-      alert("Published — it's now live on the site.");
+      alert(t("publish_success"));
     } catch (err) {
-      alert("Publish failed: " + err.message);
+      alert(t("publish_failed_prefix") + err.message);
     }
     await loadAll();
+    currentEditContext = null;
     renderTab();
   });
 
   const cancelBtn = document.createElement("button");
   cancelBtn.type = "button";
   cancelBtn.className = "btn btn-outline";
-  cancelBtn.textContent = "Cancel";
-  cancelBtn.addEventListener("click", renderTab);
+  cancelBtn.textContent = t("btn_cancel");
+  cancelBtn.addEventListener("click", () => { currentEditContext = null; renderTab(); });
 
   btnRow.appendChild(saveBtn);
   btnRow.appendChild(previewBtn);
@@ -461,16 +699,16 @@ function openEditForm(type, id) {
 }
 
 function showPreview(type, item) {
-  const labels = { inquire: "Inquire", notify: "Notify Me", comingSoon: "Coming Soon", preview: "Preview" };
+  const labels = CUSTOMER_LABELS[adminLang];
   const html = type === "products"
-    ? renderProductCard(item, "en", labels)
-    : renderCollectionCard(item, "en", labels);
+    ? renderProductCard(item, adminLang, labels)
+    : renderCollectionCard(item, adminLang, labels);
   const overlay = document.createElement("div");
   overlay.className = "preview-overlay";
   overlay.innerHTML =
-    '<div class="preview-box"><p class="muted">This is how it will look to customers (English shown; all 3 languages are saved):</p>' +
+    '<div class="preview-box"><p class="muted">' + t("preview_note") + "</p>" +
     html +
-    '<button type="button" class="btn btn-outline" id="close-preview">Close preview</button></div>';
+    '<button type="button" class="btn btn-outline" id="close-preview">' + t("btn_close_preview") + "</button></div>";
   document.body.appendChild(overlay);
   overlay.querySelector("#close-preview").addEventListener("click", () => overlay.remove());
 }

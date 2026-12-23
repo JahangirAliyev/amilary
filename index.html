@@ -1162,13 +1162,24 @@
     });
   });
 
+  var PRODUCT_PHOTOS = {};
+
+  function priceHtmlFor(item){
+    if (!item.price) return "";
+    if (item.showSale && item.salePrice) {
+      return '<p class="price"><span class="price-was">' + escHtml(item.price) + '</span> <span class="price-now">' + escHtml(item.salePrice) + "</span></p>";
+    }
+    return '<p class="price">' + escHtml(item.price) + "</p>";
+  }
+
   var singlesHtml = "";
   catalog.products.forEach(function(p){
     PRODUCT_ICONS[p.id] = iconFor(p.photos);
+    PRODUCT_PHOTOS[p.id] = p.photos || [];
     INSP_KEY[p.id] = "insp_item_" + p.id;
     PRODUCT_WA_KEY[p.id] = "wa_item_" + p.id;
     var isSoon = p.status === "coming_soon";
-    var priceHtml = (!isSoon && p.price) ? '<p class="price">' + escHtml(p.price) + "</p>" : "";
+    var priceHtml = isSoon ? "" : priceHtmlFor(p);
     singlesHtml +=
       '<div class="card' + (isSoon ? " card-soon" : "") + '" data-product="' + p.id + '" role="button" tabindex="0">' +
         (isSoon ? '<span class="badge-soon" data-i18n="badge_soon">Coming Soon</span>' : "") +
@@ -1183,12 +1194,21 @@
 
   var collectionsHtml = "";
   catalog.collections.forEach(function(c){
+    var slides = (c.productIds || []).map(function(pid){ return { kind: "product", id: pid }; });
+    (c.exclusiveItems || []).forEach(function(ex, i){
+      var exKey = "coll_" + c.id + "_excl" + i + "_name";
+      ["en", "az", "ru"].forEach(function(lang){
+        dict[lang][exKey] = (ex.name && ex.name[lang]) || "";
+      });
+      slides.push({ kind: "exclusive", nameKey: exKey, photos: ex.photos || [] });
+    });
     COLLECTION_DATA[c.id] = {
-      items: c.productIds || [],
+      slides: slides,
       inspKey: "insp_item_" + c.id,
       waKey: "wa_item_" + c.id
     };
     var isSoon = c.status === "coming_soon";
+    var priceHtml = isSoon ? "" : priceHtmlFor(c);
     collectionsHtml +=
       '<div class="card' + (isSoon ? " card-soon" : "") + '" data-collection="' + c.id + '" role="button" tabindex="0">' +
         (isSoon ? '<span class="badge-soon" data-i18n="badge_preview">Preview</span>' : "") +
@@ -1196,6 +1216,7 @@
         '<h3 data-i18n="coll_' + c.id + '_title"></h3>' +
         '<p class="desc" data-i18n="coll_' + c.id + '_desc"></p>' +
         '<p class="collection-includes" data-i18n="coll_' + c.id + '_includes"></p>' +
+        priceHtml +
         '<a class="btn btn-outline btn-small whatsapp-link" href="#" target="_blank" rel="noopener" data-wa-key="wa_item_' + c.id + '" data-i18n="' + (isSoon ? "btn_notify" : "btn_inquire") + '"></a>' +
       "</div>";
   });
@@ -1226,40 +1247,46 @@
     }
   }
 
+  function appendSlide(artHtml, caption, i){
+    var slide = document.createElement("div");
+    slide.className = "modal-slide";
+    slide.innerHTML = '<div class="modal-slide-art">' + artHtml + '</div><span class="modal-slide-caption">' + caption + '</span>';
+    track.appendChild(slide);
+    var dot = document.createElement("button");
+    dot.className = "modal-dot";
+    dot.type = "button";
+    dot.setAttribute("aria-label", dict[currentLang].slide_label + " " + (i + 1));
+    dot.addEventListener("click", function(){ showSlide(i); restartAutoplay(); });
+    dotsWrap.appendChild(dot);
+  }
+
   function buildSlides(productId){
     track.innerHTML = "";
     dotsWrap.innerHTML = "";
     var t = dict[currentLang];
-    var captions = [t.slide_caption_1, t.slide_caption_2, t.slide_caption_3];
-    captions.forEach(function(cap, i){
-      var slide = document.createElement("div");
-      slide.className = "modal-slide";
-      slide.innerHTML = '<div class="modal-slide-art">' + PRODUCT_ICONS[productId] + '</div><span class="modal-slide-caption">' + cap + '</span>';
-      track.appendChild(slide);
-      var dot = document.createElement("button");
-      dot.className = "modal-dot";
-      dot.type = "button";
-      dot.setAttribute("aria-label", t.slide_label + " " + (i + 1));
-      dot.addEventListener("click", function(){ showSlide(i); restartAutoplay(); });
-      dotsWrap.appendChild(dot);
-    });
+    var photos = PRODUCT_PHOTOS[productId] || [];
+    if (photos.length > 0) {
+      photos.forEach(function(url, i){
+        appendSlide('<img src="' + url + '" alt="">', t.slide_label + " " + (i + 1), i);
+      });
+    } else {
+      [t.slide_caption_1, t.slide_caption_2, t.slide_caption_3].forEach(function(cap, i){
+        appendSlide(PRODUCT_ICONS[productId], cap, i);
+      });
+    }
   }
-  function buildCollectionSlides(items){
+  function buildCollectionSlides(slides){
     track.innerHTML = "";
     dotsWrap.innerHTML = "";
     var t = dict[currentLang];
-    items.forEach(function(itemId, i){
-      var slide = document.createElement("div");
-      slide.className = "modal-slide";
-      var caption = t["card_" + itemId + "_title"];
-      slide.innerHTML = '<div class="modal-slide-art">' + PRODUCT_ICONS[itemId] + '</div><span class="modal-slide-caption">' + caption + '</span>';
-      track.appendChild(slide);
-      var dot = document.createElement("button");
-      dot.className = "modal-dot";
-      dot.type = "button";
-      dot.setAttribute("aria-label", t.slide_label + " " + (i + 1));
-      dot.addEventListener("click", function(){ showSlide(i); restartAutoplay(); });
-      dotsWrap.appendChild(dot);
+    slides.forEach(function(s, i){
+      if (s.kind === "exclusive") {
+        var photos = s.photos || [];
+        var art = photos.length > 0 ? '<img src="' + photos[0] + '" alt="">' : PLACEHOLDER_ICON;
+        appendSlide(art, t[s.nameKey] || "", i);
+      } else {
+        appendSlide(PRODUCT_ICONS[s.id], t["card_" + s.id + "_title"], i);
+      }
     });
   }
   function showSlide(i){

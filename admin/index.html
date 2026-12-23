@@ -106,32 +106,64 @@
   .desc { font-size: 0.9em; }
   .collection-includes { font-size: 0.85em; color: var(--muted); }
   .price { font-weight: bold; }
+  .price-was { text-decoration: line-through; color: var(--muted); font-weight: normal; margin-right: 0.4em; }
+  .price-now { font-weight: bold; color: var(--accent); }
   .whatsapp-link { display: inline-block; }
+
+  .lang-switch {
+    display: flex; border: 1px solid var(--border); border-radius: 999px;
+    overflow: hidden; width: fit-content;
+  }
+  .lang-switch button {
+    border: none; background: transparent; color: var(--muted);
+    font-family: inherit; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em;
+    padding: 6px 11px; cursor: pointer;
+  }
+  .lang-switch button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  #login-screen .lang-switch { margin-bottom: 1.5em; }
+  nav.sidebar .lang-switch { margin-bottom: 1.5em; }
+
+  .exclusive-list { display: flex; flex-direction: column; gap: 1em; margin-bottom: 0.75em; }
+  .exclusive-item-row {
+    border: 1px solid var(--border); border-radius: 6px; padding: 0.75em;
+    display: flex; flex-direction: column; gap: 0.5em;
+  }
+  .exclusive-item-row input[type="text"] { padding: 0.4em; border: 1px solid var(--border); border-radius: 4px; font-family: inherit; }
 </style>
 </head>
 <body>
 
 <div id="login-screen">
+  <div class="lang-switch">
+    <button type="button" data-lang="az" aria-pressed="false">AZ</button>
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+  </div>
   <h1>AMILARY Admin</h1>
   <form id="login-form">
-    <label>Email
+    <label><span data-admin-i18n="login_email">Email</span>
       <input type="email" id="login-email" required autocomplete="username">
     </label>
-    <label>Password
+    <label><span data-admin-i18n="login_password">Password</span>
       <input type="password" id="login-password" required autocomplete="current-password">
     </label>
     <p id="login-error" role="alert"></p>
-    <button type="submit" class="btn btn-primary">Sign in</button>
+    <button type="submit" class="btn btn-primary" data-admin-i18n="sign_in">Sign in</button>
   </form>
 </div>
 
 <div id="app-screen" hidden>
   <nav class="sidebar">
     <h2>AMILARY</h2>
-    <button class="tab-btn" data-tab="products" aria-pressed="true">Products</button>
-    <button class="tab-btn" data-tab="collections" aria-pressed="false">Collections</button>
-    <button class="tab-btn" data-tab="trash" aria-pressed="false">Trash</button>
-    <button id="logout-btn" class="btn btn-outline btn-small" style="margin-top:2em;">Sign out</button>
+    <div class="lang-switch">
+      <button type="button" data-lang="az" aria-pressed="false">AZ</button>
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+    </div>
+    <button class="tab-btn" data-tab="products" aria-pressed="true" data-admin-i18n="nav_products">Products</button>
+    <button class="tab-btn" data-tab="collections" aria-pressed="false" data-admin-i18n="nav_collections">Collections</button>
+    <button class="tab-btn" data-tab="trash" aria-pressed="false" data-admin-i18n="nav_trash">Trash</button>
+    <button id="logout-btn" class="btn btn-outline btn-small" style="margin-top:2em;" data-admin-i18n="sign_out">Sign out</button>
     <div id="whoami"></div>
   </nav>
   <main id="main-content"></main>
