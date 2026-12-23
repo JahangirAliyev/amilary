@@ -1,7 +1,7 @@
 # ADR-0001: Admin/content-management backend architecture
 
 **Date**: 2026-12-23
-**Status**: accepted
+**Status**: accepted (backend vendor choice: briefly superseded by [ADR-0002](0002-backend-vendor-supabase-instead-of-firebase.md), reverted back to Firebase by [ADR-0003](0003-revert-to-firebase.md) — all other decisions below still apply)
 **Deciders**: Jahangir (developer), relayed to/from the AMILARY shop owner
 
 ## Context

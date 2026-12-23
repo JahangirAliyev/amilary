@@ -1,0 +1,12 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "storage": {
+    "bucket": "amilary-e6a61.firebasestorage.app",
+    "rules": "storage.rules"
+  },
+  "functions": {
+    "source": "functions"
+  }
+}

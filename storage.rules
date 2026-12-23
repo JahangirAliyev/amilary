@@ -1,0 +1,39 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function role() {
+      return request.auth.token.role;
+    }
+
+    function isContentAdmin() {
+      return isSignedIn() && role() in ['content_admin', 'super_admin'];
+    }
+
+    // Product photos: public read (the live site shows them to everyone),
+    // write restricted to admins. 10MB cap per file, images only.
+    match /products/{productId}/{fileName} {
+      allow read: if true;
+      allow write: if isContentAdmin()
+        && request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    // The published catalog export: public read, written only by the
+    // publishCatalog Cloud Function (Admin SDK bypasses these rules).
+    match /catalog/{fileName} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Deny everything else by default.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
