@@ -117,6 +117,10 @@
     white-space: nowrap;
   }
   .logo img { height: 64px; width: auto; display: block; background: #ffffff; }
+  :root[data-theme="dark"] .logo img { background: transparent; filter: invert(1); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .logo img { background: transparent; filter: invert(1); }
+  }
   nav.links {
     display: flex;
     gap: 28px;
@@ -219,12 +223,12 @@
     overflow: hidden;
     color: var(--color-on-panel);
     background:
-      radial-gradient(circle at 18% 22%, color-mix(in srgb, #ffffff 55%, transparent) 0, transparent 2.6px),
-      radial-gradient(circle at 62% 12%, color-mix(in srgb, #ffffff 45%, transparent) 0, transparent 2.2px),
-      radial-gradient(circle at 84% 48%, color-mix(in srgb, #ffffff 50%, transparent) 0, transparent 2.4px),
-      radial-gradient(circle at 35% 68%, color-mix(in srgb, #ffffff 40%, transparent) 0, transparent 2px),
-      radial-gradient(circle at 8% 82%, color-mix(in srgb, #ffffff 45%, transparent) 0, transparent 2.2px),
-      radial-gradient(circle at 92% 86%, color-mix(in srgb, #ffffff 40%, transparent) 0, transparent 2px),
+      radial-gradient(circle at 18% 22%, color-mix(in srgb, var(--color-bg) 55%, transparent) 0, transparent 2.6px),
+      radial-gradient(circle at 62% 12%, color-mix(in srgb, var(--color-bg) 45%, transparent) 0, transparent 2.2px),
+      radial-gradient(circle at 84% 48%, color-mix(in srgb, var(--color-bg) 50%, transparent) 0, transparent 2.4px),
+      radial-gradient(circle at 35% 68%, color-mix(in srgb, var(--color-bg) 40%, transparent) 0, transparent 2px),
+      radial-gradient(circle at 8% 82%, color-mix(in srgb, var(--color-bg) 45%, transparent) 0, transparent 2.2px),
+      radial-gradient(circle at 92% 86%, color-mix(in srgb, var(--color-bg) 40%, transparent) 0, transparent 2px),
       linear-gradient(160deg, var(--color-panel-strong), var(--color-panel) 55%, var(--color-panel-strong));
     background-size: 160px 160px, 220px 220px, 190px 190px, 170px 170px, 200px 200px, 180px 180px, 100% 100%;
   }
@@ -299,7 +303,7 @@
     border-radius: 20px;
     border: 1px solid var(--color-line);
     background:
-      radial-gradient(circle at 25% 20%, color-mix(in srgb, #ffffff 30%, transparent) 0, transparent 60%),
+      radial-gradient(circle at 25% 20%, color-mix(in srgb, var(--color-bg) 30%, transparent) 0, transparent 60%),
       linear-gradient(145deg, var(--color-panel-strong), var(--color-panel));
     display: flex;
     align-items: center;
@@ -314,6 +318,10 @@
     width: 82%;
   }
   .story-panel .logo-mark img { width: 100%; height: auto; display: block; background: #ffffff; }
+  :root[data-theme="dark"] .story-panel .logo-mark img { background: transparent; filter: invert(1); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .story-panel .logo-mark img { background: transparent; filter: invert(1); }
+  }
   .story h2 { font-size: clamp(1.8rem, 3.2vw, 2.4rem); margin: 10px 0 18px; }
   .story-copy p.body-text { color: var(--color-ink-soft); font-size: 1.02rem; max-width: 58ch; margin-bottom: 14px; }
   .story-copy p.body-text:last-child { margin-bottom: 0; }
@@ -401,7 +409,7 @@
     aspect-ratio: 1 / 0.82;
     border-radius: 12px;
     background:
-      repeating-linear-gradient(135deg, color-mix(in srgb, #ffffff 10%, transparent) 0 2px, transparent 2px 14px),
+      repeating-linear-gradient(135deg, color-mix(in srgb, var(--color-bg) 10%, transparent) 0 2px, transparent 2px 14px),
       var(--color-surface-sunken);
     display: flex;
     align-items: center;
@@ -683,6 +691,7 @@
     .shop-grid { grid-template-columns: 1fr; }
     .collections-grid { grid-template-columns: 1fr; }
     .hero-inner { padding: 88px 20px 72px; }
+    .card-sketch { aspect-ratio: 1 / 0.62; }
   }
 </style>
 </head>
