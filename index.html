@@ -110,7 +110,7 @@
     text-decoration: none;
     white-space: nowrap;
   }
-  .logo img { height: 64px; width: auto; display: block; }
+  .logo img { height: 64px; width: auto; display: block; background: #ffffff; }
   nav.links {
     display: flex;
     gap: 28px;
@@ -300,15 +300,11 @@
     position: relative;
     overflow: hidden;
   }
-  .story-panel-icons { position: absolute; inset: 0; opacity: 0.22; pointer-events: none; }
-  .story-panel-icons svg { position: absolute; fill: none; stroke: var(--color-on-panel); stroke-width: 1.4; }
-  .story-panel-icons .icon-flower { width: 52%; top: 9%; left: 9%; }
-  .story-panel-icons .icon-bag { width: 38%; bottom: 10%; right: 10%; }
   .story-panel .logo-mark {
     opacity: 0.95;
     position: relative;
   }
-  .story-panel .logo-mark img { width: 82%; height: auto; display: block; }
+  .story-panel .logo-mark img { width: 82%; height: auto; display: block; background: #ffffff; }
   .story h2 { font-size: clamp(1.8rem, 3.2vw, 2.4rem); margin: 10px 0 18px; }
   .story-copy p.body-text { color: var(--color-ink-soft); font-size: 1.02rem; max-width: 58ch; margin-bottom: 14px; }
   .story-copy p.body-text:last-child { margin-bottom: 0; }
@@ -726,10 +722,6 @@
   <div class="wrap">
     <div class="story-visual">
       <div class="story-panel reveal-left">
-        <div class="story-panel-icons">
-          <svg class="icon-flower" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10c6 4 10 10 10 16a10 10 0 0 1-20 0c0-6 4-12 10-16Z"/><path d="M16 30c-5 2-9 7-9 13a9 9 0 0 0 18 0c0-5-3-10-9-13Z"/><path d="M48 30c5 2 9 7 9 13a9 9 0 0 1-18 0c0-5 3-10 9-13Z"/><circle cx="32" cy="34" r="4"/></svg>
-          <svg class="icon-bag" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 28c0-8 8-14 18-14s18 6 18 14v20a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V28Z"/><path d="M24 28a8 8 0 0 1 16 0"/></svg>
-        </div>
         <span class="logo-mark"><img src="assets/logo.png" alt="AMILARY"></span>
       </div>
     </div>
