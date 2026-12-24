@@ -8,7 +8,7 @@ const bucket = admin.storage().bucket();
 
 function requireAdmin(request) {
   const auth = request.auth;
-  if (!auth || !["content_admin", "super_admin"].includes(auth.token.role)) {
+  if (!auth || !["content_admin", "co_admin", "super_admin"].includes(auth.token.role)) {
     throw new HttpsError("permission-denied", "Must be a signed-in AMILARY admin.");
   }
 }

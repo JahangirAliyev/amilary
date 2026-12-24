@@ -11,8 +11,16 @@ service cloud.firestore {
       return request.auth.token.role;
     }
 
+    // content_admin: the shop owner. co_admin: has everything a content_admin
+    // has, plus unlimited trash visibility and control over trash retention
+    // settings. super_admin: everything co_admin has, plus the sole ability
+    // to see/manage who has admin access at all (the /admins roster).
     function isContentAdmin() {
-      return isSignedIn() && role() in ['content_admin', 'super_admin'];
+      return isSignedIn() && role() in ['content_admin', 'co_admin', 'super_admin'];
+    }
+
+    function isCoOrSuperAdmin() {
+      return isSignedIn() && role() in ['co_admin', 'super_admin'];
     }
 
     function isSuperAdmin() {
@@ -22,23 +30,43 @@ service cloud.firestore {
     // Products and collections: no public access at all.
     // The public site reads a static catalog.json exported by the
     // publishCatalog Cloud Function instead of querying Firestore directly.
+    // A content_admin can create/edit/soft-delete/restore, but only a
+    // co_admin/super_admin can actually destroy a document (hard delete) —
+    // that's what keeps the owner's trash "not really gone" until one of
+    // them says so.
     match /products/{productId} {
-      allow read, write: if isContentAdmin();
+      allow read, create, update: if isContentAdmin();
+      allow delete: if isCoOrSuperAdmin();
     }
 
     match /collections/{collectionId} {
-      allow read, write: if isContentAdmin();
+      allow read, create, update: if isContentAdmin();
+      allow delete: if isCoOrSuperAdmin();
     }
 
     // Admin roster: only a super admin can see or change who has access.
+    // Exception: a co_admin/super_admin may update their own
+    // autoDeleteOwnTrash flag only (their personal trash auto-delete
+    // toggle), nothing else about their own or anyone else's admin doc.
     match /admins/{uid} {
       allow read, write: if isSuperAdmin();
+      allow read: if isCoOrSuperAdmin() && request.auth.uid == uid;
+      allow update: if isCoOrSuperAdmin() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['autoDeleteOwnTrash']);
     }
 
     // Site-wide content settings (e.g. whether the Collections section is
     // enabled at all). Same access level as products/collections.
-    match /settings/{settingId} {
+    match /settings/site {
       allow read, write: if isContentAdmin();
+    }
+
+    // Trash retention policy (days after which the owner's deletions
+    // disappear from her own trash view). The owner can read it so her UI
+    // can show the active policy, but only a co_admin/super_admin sets it.
+    match /settings/trash {
+      allow read: if isContentAdmin();
+      allow write: if isCoOrSuperAdmin();
     }
 
     // Deny everything else by default.

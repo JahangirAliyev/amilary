@@ -55,11 +55,17 @@ const ADMIN_DICT = {
     preview_note: "This is how it will look to customers in this language:",
     login_email: "Email", login_password: "Password", sign_in: "Sign in",
     login_failed_prefix: "Sign-in failed: ", not_admin_error: "This account is not an AMILARY admin.",
-    confirm_trash: "Move this to trash? It will be permanently deleted after 30 days, or you can restore it before then.",
+    confirm_trash_owner: "Move this to trash? It will disappear from your trash view after the configured number of days, but the admin team can still recover it after that.",
+    confirm_trash_admin: "Move this to trash? It stays here until someone deletes it forever (or your own auto-delete setting removes it, if you've turned that on).",
     confirm_delete_forever: "Delete this permanently right now? This cannot be undone.",
     draft_saved: "Draft saved.", publish_success: "Published \u2014 it's now live on the site.",
     publish_failed_prefix: "Publish failed: ",
-    role_content_admin: "content admin", role_super_admin: "super admin"
+    role_content_admin: "content admin", role_co_admin: "co-admin", role_super_admin: "super admin",
+    field_trash_retention_days: "Days until the owner's deleted items disappear from her trash view",
+    field_auto_delete_own_trash: "Automatically delete my own trashed items after that many days",
+    trash_hides_from_owner_in: "Hides from the owner in {n} day(s)",
+    trash_auto_deletes_in: "Auto-deletes in {n} day(s)",
+    trash_kept_until_manual: "Kept until manually deleted"
   },
   az: {
     nav_products: "Məhsullar", nav_collections: "Kolleksiyalar", nav_trash: "Zibil qutusu", sign_out: "Çıxış",
@@ -80,11 +86,17 @@ const ADMIN_DICT = {
     preview_note: "Müştərilər bu dildə bunu belə görəcək:",
     login_email: "E-poçt", login_password: "Şifrə", sign_in: "Daxil ol",
     login_failed_prefix: "Daxil olma uğursuz oldu: ", not_admin_error: "Bu hesab AMILARY admini deyil.",
-    confirm_trash: "Bu zibilə atılsın? 30 gündən sonra həmişəlik silinəcək, amma bu müddətdə bərpa edə bilərsiniz.",
+    confirm_trash_owner: "Bu zibilə atılsın? Təyin edilmiş gün sayından sonra sizin zibil qutunuzdan yox olacaq, lakin admin komandası ondan sonra da bərpa edə bilər.",
+    confirm_trash_admin: "Bu zibilə atılsın? Kimsə onu həmişəlik silənə qədər (və ya özünüzün avtomatik silmə ayarını aktiv etmisinizsə, o silənə qədər) burada qalacaq.",
     confirm_delete_forever: "Bu həmişəlik silinsin? Bu geri qaytarıla bilməz.",
     draft_saved: "Qaralama saxlanıldı.", publish_success: "Dərc edildi \u2014 artıq saytda canlıdır.",
     publish_failed_prefix: "Dərc etmə uğursuz oldu: ",
-    role_content_admin: "məzmun admini", role_super_admin: "baş admin"
+    role_content_admin: "məzmun admini", role_co_admin: "yan-admin", role_super_admin: "baş admin",
+    field_trash_retention_days: "Sahibənin sildiyi məhsulların onun zibil qutusundan yox olmasına qədər neçə gün keçməlidir",
+    field_auto_delete_own_trash: "Mənim özümün zibilə atdıqlarımı həmin gün sayından sonra avtomatik sil",
+    trash_hides_from_owner_in: "{n} gündən sonra sahibədən gizlənəcək",
+    trash_auto_deletes_in: "{n} gündən sonra avtomatik silinəcək",
+    trash_kept_until_manual: "Əl ilə silinənə qədər saxlanılır"
   },
   ru: {
     nav_products: "Товары", nav_collections: "Коллекции", nav_trash: "Корзина", sign_out: "Выйти",
@@ -106,17 +118,28 @@ const ADMIN_DICT = {
     preview_note: "Так это увидят клиенты на этом языке:",
     login_email: "Эл. почта", login_password: "Пароль", sign_in: "Войти",
     login_failed_prefix: "Не удалось войти: ", not_admin_error: "Этот аккаунт не является администратором AMILARY.",
-    confirm_trash: "Переместить в корзину? Будет удалено навсегда через 30 дней, до этого можно восстановить.",
+    confirm_trash_owner: "Переместить в корзину? Через заданное число дней это исчезнет из вашей корзины, но команда администраторов сможет восстановить это и после.",
+    confirm_trash_admin: "Переместить в корзину? Это останется здесь, пока кто-то не удалит навсегда (или пока не сработает ваша собственная настройка автоудаления, если она включена).",
     confirm_delete_forever: "Удалить это навсегда прямо сейчас? Это необратимо.",
     draft_saved: "Черновик сохранён.", publish_success: "Опубликовано \u2014 уже на сайте.",
     publish_failed_prefix: "Не удалось опубликовать: ",
-    role_content_admin: "контент-администратор", role_super_admin: "супер-администратор"
+    role_content_admin: "контент-администратор", role_co_admin: "со-администратор", role_super_admin: "супер-администратор",
+    field_trash_retention_days: "Через сколько дней удалённые владелицей товары исчезают из её корзины",
+    field_auto_delete_own_trash: "Автоматически удалять мои собственные товары из корзины через столько же дней",
+    trash_hides_from_owner_in: "Исчезнет у владелицы через {n} дн.",
+    trash_auto_deletes_in: "Автоудаление через {n} дн.",
+    trash_kept_until_manual: "Хранится до ручного удаления"
   }
 };
 
 let adminLang = localStorage.getItem("amilary_admin_lang") || "en";
 function t(key) { return (ADMIN_DICT[adminLang] && ADMIN_DICT[adminLang][key]) || key; }
-function roleLabel(role) { return role === "super_admin" ? t("role_super_admin") : t("role_content_admin"); }
+function roleLabel(role) {
+  if (role === "super_admin") return t("role_super_admin");
+  if (role === "co_admin") return t("role_co_admin");
+  return t("role_content_admin");
+}
+function isCoOrSuper(role) { return role === "co_admin" || role === "super_admin"; }
 
 function applyAdminChrome() {
   document.querySelectorAll("[data-admin-i18n]").forEach(function (elm) {
@@ -132,10 +155,13 @@ const loginScreen = () => el("login-screen");
 const appScreen = () => el("app-screen");
 
 let currentUserEmail = "";
+let currentUserUid = "";
+let currentUserRole = "";
 let currentTab = "products";
 let allProducts = [];
 let allCollections = [];
-let siteSettings = { collectionsEnabled: true };
+let siteSettings = { collectionsEnabled: true, trashRetentionDays: 30 };
+let myAutoDeleteOwnTrash = false;
 let currentEditContext = null; // { type, id, isNew, existing, draft, docId }
 
 document.querySelectorAll(".lang-switch button").forEach(function (btn) {
@@ -174,12 +200,14 @@ onAuthStateChanged(auth, async (user) => {
   }
   const tokenResult = await user.getIdTokenResult(true);
   const role = tokenResult.claims.role;
-  if (!role || !["content_admin", "super_admin"].includes(role)) {
+  if (!role || !["content_admin", "co_admin", "super_admin"].includes(role)) {
     el("login-error").textContent = t("not_admin_error");
     await signOut(auth);
     return;
   }
   currentUserEmail = user.email;
+  currentUserUid = user.uid;
+  currentUserRole = role;
   loginScreen().hidden = true;
   appScreen().hidden = false;
   el("whoami").dataset.role = role;
@@ -191,14 +219,22 @@ onAuthStateChanged(auth, async (user) => {
 // ---------- Data loading ----------
 
 async function loadAll() {
-  const [productsSnap, collectionsSnap, settingsSnap] = await Promise.all([
+  const reads = [
     getDocs(collection(db, "products")),
     getDocs(collection(db, "collections")),
-    getDoc(doc(db, "settings", "site"))
-  ]);
+    getDoc(doc(db, "settings", "site")),
+    getDoc(doc(db, "settings", "trash"))
+  ];
+  if (isCoOrSuper(currentUserRole)) reads.push(getDoc(doc(db, "admins", currentUserUid)));
+  const [productsSnap, collectionsSnap, siteSnap, trashSnap, myAdminSnap] = await Promise.all(reads);
+
   allProducts = productsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
   allCollections = collectionsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-  siteSettings = { collectionsEnabled: settingsSnap.exists() ? settingsSnap.data().collectionsEnabled !== false : true };
+  siteSettings = {
+    collectionsEnabled: siteSnap.exists() ? siteSnap.data().collectionsEnabled !== false : true,
+    trashRetentionDays: trashSnap.exists() && trashSnap.data().trashRetentionDays > 0 ? trashSnap.data().trashRetentionDays : 30
+  };
+  myAutoDeleteOwnTrash = !!(myAdminSnap && myAdminSnap.exists() && myAdminSnap.data().autoDeleteOwnTrash);
 }
 
 async function setCollectionsEnabled(enabled) {
@@ -207,13 +243,34 @@ async function setCollectionsEnabled(enabled) {
   try { await refreshCatalogFn(); } catch (e) { /* next publish will catch up */ }
 }
 
+async function setTrashRetentionDays(days) {
+  await setDoc(doc(db, "settings", "trash"), { trashRetentionDays: days }, { merge: true });
+  siteSettings.trashRetentionDays = days;
+}
+
+async function setMyAutoDeleteOwnTrash(enabled) {
+  await updateDoc(doc(db, "admins", currentUserUid), { autoDeleteOwnTrash: enabled });
+  myAutoDeleteOwnTrash = enabled;
+}
+
 function liveItems(type) {
   const list = type === "products" ? allProducts : allCollections;
   return list.filter((it) => !it.deletedAt);
 }
 
+function daysFromNow(timestamp) {
+  if (!timestamp) return null;
+  const ms = timestamp.toMillis() - Date.now();
+  return Math.max(0, Math.ceil(ms / (24 * 60 * 60 * 1000)));
+}
+
 function trashedItems() {
-  return [...allProducts, ...allCollections].filter((it) => it.deletedAt);
+  const items = [...allProducts, ...allCollections].filter((it) => it.deletedAt);
+  if (isCoOrSuper(currentUserRole)) return items;
+  // content_admin: items whose hide-from-owner timer has already elapsed
+  // are gone from her view, even though they still exist for the admin team.
+  const now = Date.now();
+  return items.filter((it) => !it.hideFromOwnerAt || it.hideFromOwnerAt.toMillis() > now);
 }
 
 function itemLabel(item) {
@@ -307,16 +364,23 @@ function deepEqual(a, b) {
 // ---------- Soft delete / restore ----------
 
 async function softDelete(type, id) {
-  if (!confirm(t("confirm_trash"))) return;
-  const purgeAfter = Timestamp.fromMillis(Date.now() + 30 * 24 * 60 * 60 * 1000);
-  await updateDoc(doc(db, type, id), { deletedAt: serverTimestamp(), purgeAfter });
+  const confirmMsg = isCoOrSuper(currentUserRole) ? t("confirm_trash_admin") : t("confirm_trash_owner");
+  if (!confirm(confirmMsg)) return;
+  const retentionMs = siteSettings.trashRetentionDays * 24 * 60 * 60 * 1000;
+  const update = { deletedAt: serverTimestamp(), deletedByRole: currentUserRole, hideFromOwnerAt: null, purgeAfter: null };
+  if (currentUserRole === "content_admin") {
+    update.hideFromOwnerAt = Timestamp.fromMillis(Date.now() + retentionMs);
+  } else if (myAutoDeleteOwnTrash) {
+    update.purgeAfter = Timestamp.fromMillis(Date.now() + retentionMs);
+  }
+  await updateDoc(doc(db, type, id), update);
   try { await refreshCatalogFn(); } catch (e) { /* next publish will catch up */ }
   await loadAll();
   renderTab();
 }
 
 async function restoreItem(type, id) {
-  await updateDoc(doc(db, type, id), { deletedAt: null, purgeAfter: null });
+  await updateDoc(doc(db, type, id), { deletedAt: null, deletedByRole: null, hideFromOwnerAt: null, purgeAfter: null });
   try { await refreshCatalogFn(); } catch (e) { /* next publish will catch up */ }
   await loadAll();
   renderTab();
@@ -335,10 +399,56 @@ async function deleteForever(type, id) {
   renderTab();
 }
 
+function trashHintFor(item) {
+  if (currentUserRole === "content_admin") {
+    const days = daysFromNow(item.hideFromOwnerAt);
+    return days === null ? "" : t("trash_hides_from_owner_in").replace("{n}", days);
+  }
+  if (item.purgeAfter) {
+    const days = daysFromNow(item.purgeAfter);
+    return days === null ? "" : t("trash_auto_deletes_in").replace("{n}", days);
+  }
+  return t("trash_kept_until_manual");
+}
+
+function renderTrashSettings(container) {
+  if (!isCoOrSuper(currentUserRole)) return;
+  const wrap = document.createElement("div");
+  wrap.className = "field-group";
+
+  const daysLabel = document.createElement("label");
+  daysLabel.className = "lang-row";
+  daysLabel.append(t("field_trash_retention_days") + ": ");
+  const daysInput = document.createElement("input");
+  daysInput.type = "number";
+  daysInput.min = "1";
+  daysInput.style.maxWidth = "6em";
+  daysInput.value = siteSettings.trashRetentionDays;
+  daysInput.addEventListener("change", () => {
+    const n = parseInt(daysInput.value, 10);
+    if (n > 0) setTrashRetentionDays(n);
+  });
+  daysLabel.appendChild(daysInput);
+  wrap.appendChild(daysLabel);
+
+  const toggleLabel = document.createElement("label");
+  toggleLabel.className = "lang-row";
+  const toggleCb = document.createElement("input");
+  toggleCb.type = "checkbox";
+  toggleCb.checked = myAutoDeleteOwnTrash;
+  toggleCb.addEventListener("change", () => setMyAutoDeleteOwnTrash(toggleCb.checked));
+  toggleLabel.appendChild(toggleCb);
+  toggleLabel.append(" " + t("field_auto_delete_own_trash"));
+  wrap.appendChild(toggleLabel);
+
+  container.appendChild(wrap);
+}
+
 function renderTrashView(container) {
+  renderTrashSettings(container);
   const items = trashedItems();
   if (items.length === 0) {
-    container.innerHTML = "<p>" + t("trash_empty") + "</p>";
+    container.appendChild(Object.assign(document.createElement("p"), { textContent: t("trash_empty") }));
     return;
   }
   const grid = document.createElement("div");
@@ -347,17 +457,20 @@ function renderTrashView(container) {
     const type = allProducts.includes(item) ? "products" : "collections";
     const card = document.createElement("div");
     card.className = "admin-item-card";
-    card.innerHTML = "<strong>" + escapeHtml(itemLabel(item)) + '</strong><p class="muted">' + t("in_trash") + "</p>";
+    card.innerHTML = "<strong>" + escapeHtml(itemLabel(item)) + '</strong><p class="muted">' + t("in_trash") + "</p>" +
+      '<p class="muted">' + escapeHtml(trashHintFor(item)) + "</p>";
     const restoreBtn = document.createElement("button");
     restoreBtn.className = "btn btn-outline btn-small";
     restoreBtn.textContent = t("restore");
     restoreBtn.addEventListener("click", () => restoreItem(type, item.id));
-    const forgetBtn = document.createElement("button");
-    forgetBtn.className = "btn btn-outline btn-small";
-    forgetBtn.textContent = t("delete_forever");
-    forgetBtn.addEventListener("click", () => deleteForever(type, item.id));
     card.appendChild(restoreBtn);
-    card.appendChild(forgetBtn);
+    if (isCoOrSuper(currentUserRole)) {
+      const forgetBtn = document.createElement("button");
+      forgetBtn.className = "btn btn-outline btn-small";
+      forgetBtn.textContent = t("delete_forever");
+      forgetBtn.addEventListener("click", () => deleteForever(type, item.id));
+      card.appendChild(forgetBtn);
+    }
     grid.appendChild(card);
   });
   container.appendChild(grid);

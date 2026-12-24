@@ -14,8 +14,8 @@ const auth = admin.auth();
 const db = admin.firestore();
 
 async function create(email, password, role) {
-  if (!["content_admin", "super_admin"].includes(role)) {
-    throw new Error(`Role must be "content_admin" or "super_admin", got "${role}".`);
+  if (!["content_admin", "co_admin", "super_admin"].includes(role)) {
+    throw new Error(`Role must be "content_admin", "co_admin", or "super_admin", got "${role}".`);
   }
   const user = await auth.createUser({ email, password });
   await auth.setCustomUserClaims(user.uid, { role });
@@ -23,6 +23,7 @@ async function create(email, password, role) {
     email,
     role,
     disabled: false,
+    autoDeleteOwnTrash: false,
     createdAt: admin.firestore.FieldValue.serverTimestamp()
   });
   console.log(`Created ${role}: ${email} (uid: ${user.uid})`);
