@@ -54,6 +54,7 @@ const ADMIN_DICT = {
     btn_close_preview: "Close preview",
     preview_note: "This is how it will look to customers in this language:",
     preview_prev_photo: "Previous photo", preview_next_photo: "Next photo",
+    move_photo_up: "Move left", move_photo_down: "Move right",
     login_email: "Email", login_password: "Password", sign_in: "Sign in",
     login_failed_prefix: "Sign-in failed: ", not_admin_error: "This account is not an AMILARY admin.",
     confirm_trash_owner: "Move this to trash? It will disappear from your trash view after the configured number of days, but the admin team can still recover it after that.",
@@ -87,6 +88,7 @@ const ADMIN_DICT = {
     btn_close_preview: "Önbaxışı bağla",
     preview_note: "Müştərilər bu dildə bunu belə görəcək:",
     preview_prev_photo: "Əvvəlki şəkil", preview_next_photo: "Növbəti şəkil",
+    move_photo_up: "Sola", move_photo_down: "Sağa",
     login_email: "E-poçt", login_password: "Şifrə", sign_in: "Daxil ol",
     login_failed_prefix: "Daxil olma uğursuz oldu: ", not_admin_error: "Bu hesab AMILARY admini deyil.",
     confirm_trash_owner: "Bu zibilə atılsın? Təyin edilmiş gün sayından sonra sizin zibil qutunuzdan yox olacaq, lakin admin komandası ondan sonra da bərpa edə bilər.",
@@ -121,6 +123,7 @@ const ADMIN_DICT = {
     btn_cancel: "Отмена", btn_close_preview: "Закрыть предпросмотр",
     preview_note: "Так это увидят клиенты на этом языке:",
     preview_prev_photo: "Предыдущее фото", preview_next_photo: "Следующее фото",
+    move_photo_up: "Влево", move_photo_down: "Вправо",
     login_email: "Эл. почта", login_password: "Пароль", sign_in: "Войти",
     login_failed_prefix: "Не удалось войти: ", not_admin_error: "Этот аккаунт не является администратором AMILARY.",
     confirm_trash_owner: "Переместить в корзину? Через заданное число дней это исчезнет из вашей корзины, но команда администраторов сможет восстановить это и после.",
@@ -184,6 +187,36 @@ function resizeImageFile(file) {
     img.onerror = () => { URL.revokeObjectURL(objectUrl); resolve(file); };
     img.src = objectUrl;
   });
+}
+
+// Lets an admin reorder a photo list in place (swap with left/right neighbor)
+// instead of having to remove and re-upload photos to change their order.
+function appendPhotoMoveButtons(cell, photosArray, idx, rerender) {
+  const moveRow = document.createElement("div");
+  moveRow.className = "photo-move-row";
+  const leftBtn = document.createElement("button");
+  leftBtn.type = "button";
+  leftBtn.className = "btn btn-outline btn-small";
+  leftBtn.textContent = "\u2039";
+  leftBtn.setAttribute("aria-label", t("move_photo_up"));
+  leftBtn.disabled = idx === 0;
+  leftBtn.addEventListener("click", () => {
+    [photosArray[idx - 1], photosArray[idx]] = [photosArray[idx], photosArray[idx - 1]];
+    rerender();
+  });
+  const rightBtn = document.createElement("button");
+  rightBtn.type = "button";
+  rightBtn.className = "btn btn-outline btn-small";
+  rightBtn.textContent = "\u203A";
+  rightBtn.setAttribute("aria-label", t("move_photo_down"));
+  rightBtn.disabled = idx === photosArray.length - 1;
+  rightBtn.addEventListener("click", () => {
+    [photosArray[idx], photosArray[idx + 1]] = [photosArray[idx + 1], photosArray[idx]];
+    rerender();
+  });
+  moveRow.appendChild(leftBtn);
+  moveRow.appendChild(rightBtn);
+  cell.appendChild(moveRow);
 }
 
 function applyAdminChrome() {
@@ -699,6 +732,7 @@ function renderEditFormBody() {
             rm.addEventListener("click", () => { item.photos.splice(pIdx, 1); renderExclPhotos(); });
             const cell = document.createElement("div");
             cell.appendChild(thumb);
+            appendPhotoMoveButtons(cell, item.photos, pIdx, renderExclPhotos);
             cell.appendChild(rm);
             photoList.appendChild(cell);
           });
@@ -775,6 +809,7 @@ function renderEditFormBody() {
       rm.addEventListener("click", () => { draft.photos.splice(i, 1); renderPhotoList(); });
       const cell = document.createElement("div");
       cell.appendChild(thumb);
+      appendPhotoMoveButtons(cell, draft.photos, i, renderPhotoList);
       cell.appendChild(rm);
       photoList.appendChild(cell);
     });
