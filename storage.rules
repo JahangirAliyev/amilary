@@ -12,7 +12,7 @@ service firebase.storage {
     }
 
     function isContentAdmin() {
-      return isSignedIn() && role() in ['content_admin', 'super_admin'];
+      return isSignedIn() && role() in ['content_admin', 'co_admin', 'super_admin'];
     }
 
     // Product photos: public read (the live site shows them to everyone),
