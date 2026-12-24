@@ -1037,6 +1037,8 @@
   };
 
   var currentLang = "en";
+  var initialLangMatch = location.hash.match(/lang=(en|az|ru)/);
+  if (initialLangMatch) currentLang = initialLangMatch[1];
 
   function applyLang(lang){
     currentLang = lang;
@@ -1050,7 +1052,7 @@
       b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
     });
     updateWhatsappLinks();
-    if (modal.classList.contains("open") && currentModalWaKey) {
+    if (modal && modal.classList.contains("open") && currentModalWaKey) {
       document.getElementById("modalInquire").setAttribute("href", buildWaLink(t[currentModalWaKey]));
     }
   }
@@ -1137,88 +1139,115 @@
   singlesPanelEl.innerHTML = '<p class="muted">Loading…</p>';
 
   var catalog = { products: [], collections: [], collectionsEnabled: true };
-  try {
-    var catalogResp = await fetch(CATALOG_URL, { cache: "no-store" });
-    if (catalogResp.ok) catalog = await catalogResp.json();
-  } catch (e) {
-    // Network hiccup — panels render empty rather than crash the page.
-  }
-
-  if (catalog.collectionsEnabled === false) {
-    var viewToggleEl = document.querySelector(".view-toggle");
-    if (viewToggleEl) viewToggleEl.style.display = "none";
-    singlesPanel.hidden = false;
-    collectionsPanel.hidden = true;
-  }
-
+  var lastCatalogGeneratedAt = null;
   var PRODUCT_ICONS = {};
   var INSP_KEY = {};
   var PRODUCT_WA_KEY = {};
   var COLLECTION_DATA = {};
-
-  ["en", "az", "ru"].forEach(function(lang){
-    catalog.products.forEach(function(p){
-      dict[lang]["card_" + p.id + "_title"] = (p.name && p.name[lang]) || "";
-      dict[lang]["card_" + p.id + "_desc"] = (p.description && p.description[lang]) || "";
-      dict[lang]["insp_item_" + p.id] = (p.inspiration && p.inspiration[lang]) || "";
-      dict[lang]["wa_item_" + p.id] = (p.waMessage && p.waMessage[lang]) || "";
-    });
-    catalog.collections.forEach(function(c){
-      dict[lang]["coll_" + c.id + "_title"] = (c.name && c.name[lang]) || "";
-      dict[lang]["coll_" + c.id + "_desc"] = (c.description && c.description[lang]) || "";
-      dict[lang]["coll_" + c.id + "_includes"] = (c.includesText && c.includesText[lang]) || "";
-      dict[lang]["insp_item_" + c.id] = (c.description && c.description[lang]) || "";
-      dict[lang]["wa_item_" + c.id] = (c.waMessage && c.waMessage[lang]) || "";
-    });
-  });
-
   var PRODUCT_PHOTOS = {};
 
-  var singlesHtml = "";
-  catalog.products.forEach(function(p){
-    PRODUCT_ICONS[p.id] = iconFor(p.photos);
-    PRODUCT_PHOTOS[p.id] = p.photos || [];
-    INSP_KEY[p.id] = "insp_item_" + p.id;
-    PRODUCT_WA_KEY[p.id] = "wa_item_" + p.id;
-    var isSoon = p.status === "coming_soon";
-    singlesHtml +=
-      '<div class="card' + (isSoon ? " card-soon" : "") + '" data-product="' + p.id + '" role="button" tabindex="0">' +
-        (isSoon ? '<span class="badge-soon" data-i18n="badge_soon">Coming Soon</span>' : "") +
-        '<div class="card-sketch">' + PRODUCT_ICONS[p.id] + "</div>" +
-        '<h3 data-i18n="card_' + p.id + '_title"></h3>' +
-        '<p class="desc" data-i18n="card_' + p.id + '_desc"></p>' +
-        '<a class="btn btn-outline btn-small whatsapp-link" href="#" target="_blank" rel="noopener" data-wa-key="wa_item_' + p.id + '" data-i18n="' + (isSoon ? "btn_notify" : "btn_inquire") + '"></a>' +
-      "</div>";
-  });
-  singlesPanelEl.innerHTML = singlesHtml;
+  // Fetches catalog.json and rebuilds the product/collection cards. Called
+  // once at load, then polled on an interval (see bottom of this script) so
+  // edits published in the admin app appear here without a manual refresh.
+  // Skips the rebuild if the catalog hasn't actually changed or the fetch
+  // fails, so an open modal or a visitor's scroll position isn't disturbed
+  // for nothing.
+  async function loadAndRenderCatalog(){
+    var fresh;
+    try {
+      var catalogResp = await fetch(CATALOG_URL, { cache: "no-store" });
+      if (!catalogResp.ok) return false;
+      fresh = await catalogResp.json();
+    } catch (e) {
+      return false;
+    }
+    if (fresh.generatedAt && fresh.generatedAt === lastCatalogGeneratedAt) return false;
+    lastCatalogGeneratedAt = fresh.generatedAt || null;
+    catalog = fresh;
 
-  var collectionsHtml = "";
-  catalog.collections.forEach(function(c){
-    var slides = (c.productIds || []).map(function(pid){ return { kind: "product", id: pid }; });
-    (c.exclusiveItems || []).forEach(function(ex, i){
-      var exKey = "coll_" + c.id + "_excl" + i + "_name";
-      ["en", "az", "ru"].forEach(function(lang){
-        dict[lang][exKey] = (ex.name && ex.name[lang]) || "";
+    var viewToggleEl = document.querySelector(".view-toggle");
+    if (catalog.collectionsEnabled === false) {
+      if (viewToggleEl) viewToggleEl.style.display = "none";
+      singlesPanel.hidden = false;
+      collectionsPanel.hidden = true;
+    } else if (viewToggleEl) {
+      viewToggleEl.style.display = "";
+    }
+
+    PRODUCT_ICONS = {};
+    INSP_KEY = {};
+    PRODUCT_WA_KEY = {};
+    COLLECTION_DATA = {};
+    PRODUCT_PHOTOS = {};
+
+    ["en", "az", "ru"].forEach(function(lang){
+      catalog.products.forEach(function(p){
+        dict[lang]["card_" + p.id + "_title"] = (p.name && p.name[lang]) || "";
+        dict[lang]["card_" + p.id + "_desc"] = (p.description && p.description[lang]) || "";
+        dict[lang]["insp_item_" + p.id] = (p.inspiration && p.inspiration[lang]) || "";
+        dict[lang]["wa_item_" + p.id] = (p.waMessage && p.waMessage[lang]) || "";
       });
-      slides.push({ kind: "exclusive", nameKey: exKey, photos: ex.photos || [] });
+      catalog.collections.forEach(function(c){
+        dict[lang]["coll_" + c.id + "_title"] = (c.name && c.name[lang]) || "";
+        dict[lang]["coll_" + c.id + "_desc"] = (c.description && c.description[lang]) || "";
+        dict[lang]["coll_" + c.id + "_includes"] = (c.includesText && c.includesText[lang]) || "";
+        dict[lang]["insp_item_" + c.id] = (c.description && c.description[lang]) || "";
+        dict[lang]["wa_item_" + c.id] = (c.waMessage && c.waMessage[lang]) || "";
+      });
     });
-    COLLECTION_DATA[c.id] = {
-      slides: slides,
-      inspKey: "insp_item_" + c.id,
-      waKey: "wa_item_" + c.id
-    };
-    var isSoon = c.status === "coming_soon";
-    collectionsHtml +=
-      '<div class="card' + (isSoon ? " card-soon" : "") + '" data-collection="' + c.id + '" role="button" tabindex="0">' +
-        (isSoon ? '<span class="badge-soon" data-i18n="badge_preview">Preview</span>' : "") +
-        '<div class="card-sketch">' + iconFor(c.photos) + "</div>" +
-        '<h3 data-i18n="coll_' + c.id + '_title"></h3>' +
-        '<p class="desc" data-i18n="coll_' + c.id + '_desc"></p>' +
-        '<p class="collection-includes" data-i18n="coll_' + c.id + '_includes"></p>' +
-        '<a class="btn btn-outline btn-small whatsapp-link" href="#" target="_blank" rel="noopener" data-wa-key="wa_item_' + c.id + '" data-i18n="' + (isSoon ? "btn_notify" : "btn_inquire") + '"></a>' +
-      "</div>";
-  });
-  collectionsPanelEl.innerHTML = collectionsHtml;
+
+    var singlesHtml = "";
+    catalog.products.forEach(function(p){
+      PRODUCT_ICONS[p.id] = iconFor(p.photos);
+      PRODUCT_PHOTOS[p.id] = p.photos || [];
+      INSP_KEY[p.id] = "insp_item_" + p.id;
+      PRODUCT_WA_KEY[p.id] = "wa_item_" + p.id;
+      var isSoon = p.status === "coming_soon";
+      singlesHtml +=
+        '<div class="card' + (isSoon ? " card-soon" : "") + '" data-product="' + p.id + '" role="button" tabindex="0">' +
+          (isSoon ? '<span class="badge-soon" data-i18n="badge_soon">Coming Soon</span>' : "") +
+          '<div class="card-sketch">' + PRODUCT_ICONS[p.id] + "</div>" +
+          '<h3 data-i18n="card_' + p.id + '_title"></h3>' +
+          '<p class="desc" data-i18n="card_' + p.id + '_desc"></p>' +
+          '<a class="btn btn-outline btn-small whatsapp-link" href="#" target="_blank" rel="noopener" data-wa-key="wa_item_' + p.id + '" data-i18n="' + (isSoon ? "btn_notify" : "btn_inquire") + '"></a>' +
+        "</div>";
+    });
+    singlesPanelEl.innerHTML = singlesHtml;
+
+    var collectionsHtml = "";
+    catalog.collections.forEach(function(c){
+      var slides = (c.productIds || []).map(function(pid){ return { kind: "product", id: pid }; });
+      (c.exclusiveItems || []).forEach(function(ex, i){
+        var exKey = "coll_" + c.id + "_excl" + i + "_name";
+        ["en", "az", "ru"].forEach(function(lang){
+          dict[lang][exKey] = (ex.name && ex.name[lang]) || "";
+        });
+        slides.push({ kind: "exclusive", nameKey: exKey, photos: ex.photos || [] });
+      });
+      COLLECTION_DATA[c.id] = {
+        slides: slides,
+        inspKey: "insp_item_" + c.id,
+        waKey: "wa_item_" + c.id
+      };
+      var isSoon = c.status === "coming_soon";
+      collectionsHtml +=
+        '<div class="card' + (isSoon ? " card-soon" : "") + '" data-collection="' + c.id + '" role="button" tabindex="0">' +
+          (isSoon ? '<span class="badge-soon" data-i18n="badge_preview">Preview</span>' : "") +
+          '<div class="card-sketch">' + iconFor(c.photos) + "</div>" +
+          '<h3 data-i18n="coll_' + c.id + '_title"></h3>' +
+          '<p class="desc" data-i18n="coll_' + c.id + '_desc"></p>' +
+          '<p class="collection-includes" data-i18n="coll_' + c.id + '_includes"></p>' +
+          '<a class="btn btn-outline btn-small whatsapp-link" href="#" target="_blank" rel="noopener" data-wa-key="wa_item_' + c.id + '" data-i18n="' + (isSoon ? "btn_notify" : "btn_inquire") + '"></a>' +
+        "</div>";
+    });
+    collectionsPanelEl.innerHTML = collectionsHtml;
+
+    wireCardClickHandlers();
+    applyLang(currentLang);
+    return true;
+  }
+
+  await loadAndRenderCatalog();
 
   var modal = document.getElementById("productModal");
   var track = document.getElementById("slideTrack");
@@ -1361,39 +1390,43 @@
   modal.addEventListener("click", function(e){ if (e.target === modal) closeModal(); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
 
-  document.querySelectorAll("#singlesPanel .card[data-product]").forEach(function(card){
-    function activate(e){
-      if (e.target.closest(".btn")) return;
-      var id = card.getAttribute("data-product");
-      var title = card.querySelector("h3").textContent;
-      var desc = card.querySelector(".desc").textContent;
-      openModal(id, title, desc, card);
-    }
-    card.addEventListener("click", activate);
-    card.addEventListener("keydown", function(e){
-      if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
-        e.preventDefault();
-        activate(e);
+  // Re-attached by loadAndRenderCatalog() each time it rebuilds the cards
+  // (innerHTML replacement drops old listeners along with the old elements).
+  function wireCardClickHandlers(){
+    document.querySelectorAll("#singlesPanel .card[data-product]").forEach(function(card){
+      function activate(e){
+        if (e.target.closest(".btn")) return;
+        var id = card.getAttribute("data-product");
+        var title = card.querySelector("h3").textContent;
+        var desc = card.querySelector(".desc").textContent;
+        openModal(id, title, desc, card);
       }
+      card.addEventListener("click", activate);
+      card.addEventListener("keydown", function(e){
+        if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+          e.preventDefault();
+          activate(e);
+        }
+      });
     });
-  });
 
-  document.querySelectorAll("#collectionsPanel .card[data-collection]").forEach(function(card){
-    function activate(e){
-      if (e.target.closest(".btn")) return;
-      var id = card.getAttribute("data-collection");
-      var title = card.querySelector("h3").textContent;
-      var desc = card.querySelector(".desc").textContent;
-      openCollectionModal(id, title, desc, card);
-    }
-    card.addEventListener("click", activate);
-    card.addEventListener("keydown", function(e){
-      if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
-        e.preventDefault();
-        activate(e);
+    document.querySelectorAll("#collectionsPanel .card[data-collection]").forEach(function(card){
+      function activate(e){
+        if (e.target.closest(".btn")) return;
+        var id = card.getAttribute("data-collection");
+        var title = card.querySelector("h3").textContent;
+        var desc = card.querySelector(".desc").textContent;
+        openCollectionModal(id, title, desc, card);
       }
+      card.addEventListener("click", activate);
+      card.addEventListener("keydown", function(e){
+        if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+          e.preventDefault();
+          activate(e);
+        }
+      });
     });
-  });
+  }
 
   document.getElementById("orderForm").addEventListener("submit", function(e){
     e.preventDefault();
@@ -1410,10 +1443,8 @@
     window.open(buildWaLink(lines.join("\n")), "_blank", "noopener");
   });
 
-  var initialLang = "en";
-  var langMatch = location.hash.match(/lang=(en|az|ru)/);
-  if (langMatch) initialLang = langMatch[1];
-  applyLang(initialLang);
+  // Poll for admin-published changes so visitors don't need to refresh.
+  setInterval(loadAndRenderCatalog, 8000);
 })();
 </script>
 

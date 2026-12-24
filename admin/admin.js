@@ -147,6 +147,45 @@ function roleLabel(role) {
 }
 function isCoOrSuper(role) { return role === "co_admin" || role === "super_admin"; }
 
+// Phone-camera photos are often huge (several MB, 3000px+ on a side), which
+// is slow to load on the public site and isn't needed for a card-sized photo.
+// Downscales to a max dimension and re-encodes as JPEG before upload; leaves
+// already-small images and non-raster files (e.g. SVG) untouched.
+const MAX_PHOTO_DIMENSION = 1600;
+const PHOTO_JPEG_QUALITY = 0.85;
+
+function resizeImageFile(file) {
+  return new Promise((resolve) => {
+    if (!file.type || !file.type.startsWith("image/") || file.type === "image/svg+xml") {
+      resolve(file);
+      return;
+    }
+    const img = new Image();
+    const objectUrl = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(objectUrl);
+      const longestSide = Math.max(img.naturalWidth, img.naturalHeight);
+      if (longestSide <= MAX_PHOTO_DIMENSION) {
+        resolve(file);
+        return;
+      }
+      const scale = MAX_PHOTO_DIMENSION / longestSide;
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.naturalWidth * scale);
+      canvas.height = Math.round(img.naturalHeight * scale);
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob((blob) => {
+        if (!blob) { resolve(file); return; }
+        const jpegName = file.name.replace(/\.\w+$/, "") + ".jpg";
+        resolve(new File([blob], jpegName, { type: "image/jpeg" }));
+      }, "image/jpeg", PHOTO_JPEG_QUALITY);
+    };
+    img.onerror = () => { URL.revokeObjectURL(objectUrl); resolve(file); };
+    img.src = objectUrl;
+  });
+}
+
 function applyAdminChrome() {
   document.querySelectorAll("[data-admin-i18n]").forEach(function (elm) {
     elm.textContent = t(elm.getAttribute("data-admin-i18n"));
@@ -674,7 +713,7 @@ function renderEditFormBody() {
         exclFileInput.addEventListener("change", async () => {
           const files = Array.from(exclFileInput.files || []);
           for (let i = 0; i < files.length; i++) {
-            const file = files[i];
+            const file = await resizeImageFile(files[i]);
             const path = "collections/" + docId + "/excl-" + idx + "-" + Date.now() + "-" + i + "-" + file.name;
             const fileRef = ref(storage, path);
             await uploadBytes(fileRef, file);
@@ -750,7 +789,7 @@ function renderEditFormBody() {
     const files = Array.from(fileInput.files || []);
     const prefix = type === "products" ? "products/" : "collections/";
     for (let i = 0; i < files.length; i++) {
-      const file = files[i];
+      const file = await resizeImageFile(files[i]);
       const path = prefix + docId + "/" + Date.now() + "-" + i + "-" + file.name;
       const fileRef = ref(storage, path);
       await uploadBytes(fileRef, file);
