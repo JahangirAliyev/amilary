@@ -47,7 +47,7 @@ async function regenerateCatalog() {
   const file = bucket.file("catalog/catalog.json");
   await file.save(JSON.stringify(catalog), {
     contentType: "application/json",
-    metadata: { cacheControl: "public, max-age=60" }
+    metadata: { cacheControl: "public, max-age=5" }
   });
 }
 
@@ -88,11 +88,17 @@ exports.refreshCatalog = onCall(async (request) => {
   return { ok: true };
 });
 
-// Runs daily. Hard-deletes anything soft-deleted past its purgeAfter date,
-// including its Storage photos. Also regenerates the catalog in case
-// anything newly past its purge date was still (incorrectly) published.
+// Runs daily. Hard-deletes anything a co/super admin trashed with their
+// personal auto-delete toggle on, once retentionDays have elapsed since its
+// deletedAt — computed live against the current settings/trash value, so
+// changing that setting applies immediately instead of only to future
+// deletions. Content-admin deletions are never hard-purged here; they only
+// ever disappear from her own trash view (handled client-side in admin.js).
 exports.purgeTrash = onSchedule("every 24 hours", async () => {
-  const now = admin.firestore.Timestamp.now();
+  const settingsSnap = await db.collection("settings").doc("trash").get();
+  const retentionDays = (settingsSnap.exists && settingsSnap.data().trashRetentionDays) || 30;
+  const retentionMs = retentionDays * 24 * 60 * 60 * 1000;
+  const now = Date.now();
 
   for (const collectionName of ["products", "collections"]) {
     const snap = await db
@@ -102,17 +108,17 @@ exports.purgeTrash = onSchedule("every 24 hours", async () => {
 
     for (const doc of snap.docs) {
       const d = doc.data();
-      if (d.purgeAfter && d.purgeAfter.toMillis() <= now.toMillis()) {
-        const photos = (d.draft && d.draft.photos) || [];
-        for (const photoPath of photos) {
-          try {
-            await bucket.file(photoPath).delete();
-          } catch (e) {
-            // Already gone — fine.
-          }
+      if (!d.trashAutoDelete || !d.deletedAt) continue;
+      if (now - d.deletedAt.toMillis() < retentionMs) continue;
+      const photos = (d.draft && d.draft.photos) || [];
+      for (const photoPath of photos) {
+        try {
+          await bucket.file(photoPath).delete();
+        } catch (e) {
+          // Already gone — fine.
         }
-        await doc.ref.delete();
       }
+      await doc.ref.delete();
     }
   }
 

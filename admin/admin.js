@@ -7,7 +7,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import {
   getFirestore, collection, doc, getDocs, getDoc, setDoc, updateDoc, deleteDoc,
-  serverTimestamp, Timestamp
+  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import {
   getStorage, ref, uploadBytes, getDownloadURL, deleteObject
@@ -53,6 +53,7 @@ const ADMIN_DICT = {
     btn_save_draft: "Save draft", btn_preview: "Preview", btn_publish: "Save & Publish", btn_cancel: "Cancel",
     btn_close_preview: "Close preview",
     preview_note: "This is how it will look to customers in this language:",
+    preview_prev_photo: "Previous photo", preview_next_photo: "Next photo",
     login_email: "Email", login_password: "Password", sign_in: "Sign in",
     login_failed_prefix: "Sign-in failed: ", not_admin_error: "This account is not an AMILARY admin.",
     confirm_trash_owner: "Move this to trash? It will disappear from your trash view after the configured number of days, but the admin team can still recover it after that.",
@@ -85,6 +86,7 @@ const ADMIN_DICT = {
     btn_save_draft: "Qaralamanı saxla", btn_preview: "Önbaxış", btn_publish: "Saxla və dərc et", btn_cancel: "Ləğv et",
     btn_close_preview: "Önbaxışı bağla",
     preview_note: "Müştərilər bu dildə bunu belə görəcək:",
+    preview_prev_photo: "Əvvəlki şəkil", preview_next_photo: "Növbəti şəkil",
     login_email: "E-poçt", login_password: "Şifrə", sign_in: "Daxil ol",
     login_failed_prefix: "Daxil olma uğursuz oldu: ", not_admin_error: "Bu hesab AMILARY admini deyil.",
     confirm_trash_owner: "Bu zibilə atılsın? Təyin edilmiş gün sayından sonra sizin zibil qutunuzdan yox olacaq, lakin admin komandası ondan sonra da bərpa edə bilər.",
@@ -118,6 +120,7 @@ const ADMIN_DICT = {
     btn_save_draft: "Сохранить черновик", btn_preview: "Предпросмотр", btn_publish: "Сохранить и опубликовать",
     btn_cancel: "Отмена", btn_close_preview: "Закрыть предпросмотр",
     preview_note: "Так это увидят клиенты на этом языке:",
+    preview_prev_photo: "Предыдущее фото", preview_next_photo: "Следующее фото",
     login_email: "Эл. почта", login_password: "Пароль", sign_in: "Войти",
     login_failed_prefix: "Не удалось войти: ", not_admin_error: "Этот аккаунт не является администратором AMILARY.",
     confirm_trash_owner: "Переместить в корзину? Через заданное число дней это исчезнет из вашей корзины, но команда администраторов сможет восстановить это и после.",
@@ -273,11 +276,13 @@ async function setCollectionsEnabled(enabled) {
 async function setTrashRetentionDays(days) {
   await setDoc(doc(db, "settings", "trash"), { trashRetentionDays: days }, { merge: true });
   siteSettings.trashRetentionDays = days;
+  renderTab();
 }
 
 async function setMyAutoDeleteOwnTrash(enabled) {
   await updateDoc(doc(db, "admins", currentUserUid), { autoDeleteOwnTrash: enabled });
   myAutoDeleteOwnTrash = enabled;
+  renderTab();
 }
 
 function liveItems(type) {
@@ -285,10 +290,14 @@ function liveItems(type) {
   return list.filter((it) => !it.deletedAt);
 }
 
-function daysFromNow(timestamp) {
-  if (!timestamp) return null;
-  const ms = timestamp.toMillis() - Date.now();
-  return Math.max(0, Math.ceil(ms / (24 * 60 * 60 * 1000)));
+// Computed live from deletedAt + the *current* retention-days setting, rather
+// than a timestamp frozen at delete time, so changing the setting applies
+// immediately to items already in the trash, not just future deletions.
+function daysLeftFromDeletion(deletedAt, retentionDays) {
+  if (!deletedAt) return null;
+  const elapsedMs = Date.now() - deletedAt.toMillis();
+  const remainingMs = retentionDays * 24 * 60 * 60 * 1000 - elapsedMs;
+  return Math.max(0, Math.ceil(remainingMs / (24 * 60 * 60 * 1000)));
 }
 
 function trashedItems() {
@@ -296,8 +305,8 @@ function trashedItems() {
   if (isCoOrSuper(currentUserRole)) return items;
   // content_admin: items whose hide-from-owner timer has already elapsed
   // are gone from her view, even though they still exist for the admin team.
-  const now = Date.now();
-  return items.filter((it) => !it.hideFromOwnerAt || it.hideFromOwnerAt.toMillis() > now);
+  const retentionDays = siteSettings.trashRetentionDays;
+  return items.filter((it) => daysLeftFromDeletion(it.deletedAt, retentionDays) > 0);
 }
 
 function itemLabel(item) {
@@ -393,13 +402,14 @@ function deepEqual(a, b) {
 async function softDelete(type, id) {
   const confirmMsg = isCoOrSuper(currentUserRole) ? t("confirm_trash_admin") : t("confirm_trash_owner");
   if (!confirm(confirmMsg)) return;
-  const retentionMs = siteSettings.trashRetentionDays * 24 * 60 * 60 * 1000;
-  const update = { deletedAt: serverTimestamp(), deletedByRole: currentUserRole, hideFromOwnerAt: null, purgeAfter: null };
-  if (currentUserRole === "content_admin") {
-    update.hideFromOwnerAt = Timestamp.fromMillis(Date.now() + retentionMs);
-  } else if (myAutoDeleteOwnTrash) {
-    update.purgeAfter = Timestamp.fromMillis(Date.now() + retentionMs);
-  }
+  // trashAutoDelete snapshots whether *this* admin's personal auto-delete
+  // toggle was on at the moment of deletion; the actual day count is read
+  // live from siteSettings.trashRetentionDays wherever it's displayed/acted on.
+  const update = {
+    deletedAt: serverTimestamp(),
+    deletedByRole: currentUserRole,
+    trashAutoDelete: isCoOrSuper(currentUserRole) ? myAutoDeleteOwnTrash : null
+  };
   await updateDoc(doc(db, type, id), update);
   try { await refreshCatalogFn(); } catch (e) { /* next publish will catch up */ }
   await loadAll();
@@ -407,7 +417,7 @@ async function softDelete(type, id) {
 }
 
 async function restoreItem(type, id) {
-  await updateDoc(doc(db, type, id), { deletedAt: null, deletedByRole: null, hideFromOwnerAt: null, purgeAfter: null });
+  await updateDoc(doc(db, type, id), { deletedAt: null, deletedByRole: null, trashAutoDelete: null });
   try { await refreshCatalogFn(); } catch (e) { /* next publish will catch up */ }
   await loadAll();
   renderTab();
@@ -427,12 +437,13 @@ async function deleteForever(type, id) {
 }
 
 function trashHintFor(item) {
+  const retentionDays = siteSettings.trashRetentionDays;
   if (currentUserRole === "content_admin") {
-    const days = daysFromNow(item.hideFromOwnerAt);
+    const days = daysLeftFromDeletion(item.deletedAt, retentionDays);
     return days === null ? "" : t("trash_hides_from_owner_in").replace("{n}", days);
   }
-  if (item.purgeAfter) {
-    const days = daysFromNow(item.purgeAfter);
+  if (item.trashAutoDelete) {
+    const days = daysLeftFromDeletion(item.deletedAt, retentionDays);
     return days === null ? "" : t("trash_auto_deletes_in").replace("{n}", days);
   }
   return t("trash_kept_until_manual");
@@ -766,7 +777,7 @@ function renderEditFormBody() {
       draft,
       published: isNew ? null : existing.published,
       deletedAt: null,
-      purgeAfter: null,
+      trashAutoDelete: null,
       createdAt: isNew ? serverTimestamp() : existing.createdAt,
       updatedAt: serverTimestamp()
     }, { merge: true });
@@ -790,7 +801,7 @@ function renderEditFormBody() {
     await setDoc(doc(db, type, docId), {
       draft,
       deletedAt: null,
-      purgeAfter: null,
+      trashAutoDelete: null,
       createdAt: isNew ? serverTimestamp() : existing.createdAt,
       updatedAt: serverTimestamp()
     }, { merge: true });
@@ -833,4 +844,33 @@ function showPreview(type, item) {
     '<button type="button" class="btn btn-outline" id="close-preview">' + t("btn_close_preview") + "</button></div>";
   document.body.appendChild(overlay);
   overlay.querySelector("#close-preview").addEventListener("click", () => overlay.remove());
+
+  const photos = item.photos || [];
+  if (photos.length > 1) {
+    const sketch = overlay.querySelector(".card-sketch");
+    const img = sketch.querySelector("img");
+    let idx = 0;
+    const prevBtn = document.createElement("button");
+    prevBtn.type = "button";
+    prevBtn.className = "preview-photo-nav preview-photo-prev";
+    prevBtn.setAttribute("aria-label", t("preview_prev_photo"));
+    prevBtn.textContent = "\u2039";
+    const nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.className = "preview-photo-nav preview-photo-next";
+    nextBtn.setAttribute("aria-label", t("preview_next_photo"));
+    nextBtn.textContent = "\u203A";
+    const counter = document.createElement("span");
+    counter.className = "preview-photo-count";
+    function update() {
+      img.src = photos[idx];
+      counter.textContent = (idx + 1) + " / " + photos.length;
+    }
+    prevBtn.addEventListener("click", () => { idx = (idx - 1 + photos.length) % photos.length; update(); });
+    nextBtn.addEventListener("click", () => { idx = (idx + 1) % photos.length; update(); });
+    sketch.appendChild(prevBtn);
+    sketch.appendChild(nextBtn);
+    sketch.appendChild(counter);
+    update();
+  }
 }
