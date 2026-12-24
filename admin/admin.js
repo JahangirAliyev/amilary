@@ -65,7 +65,8 @@ const ADMIN_DICT = {
     field_auto_delete_own_trash: "Automatically delete my own trashed items after that many days",
     trash_hides_from_owner_in: "Hides from the owner in {n} day(s)",
     trash_auto_deletes_in: "Auto-deletes in {n} day(s)",
-    trash_kept_until_manual: "Kept until manually deleted"
+    trash_kept_until_manual: "Kept until manually deleted",
+    theme_light: "Light", theme_dark: "Dark"
   },
   az: {
     nav_products: "Məhsullar", nav_collections: "Kolleksiyalar", nav_trash: "Zibil qutusu", sign_out: "Çıxış",
@@ -96,7 +97,8 @@ const ADMIN_DICT = {
     field_auto_delete_own_trash: "Mənim özümün zibilə atdıqlarımı həmin gün sayından sonra avtomatik sil",
     trash_hides_from_owner_in: "{n} gündən sonra sahibədən gizlənəcək",
     trash_auto_deletes_in: "{n} gündən sonra avtomatik silinəcək",
-    trash_kept_until_manual: "Əl ilə silinənə qədər saxlanılır"
+    trash_kept_until_manual: "Əl ilə silinənə qədər saxlanılır",
+    theme_light: "İşıqlı", theme_dark: "Qaranlıq"
   },
   ru: {
     nav_products: "Товары", nav_collections: "Коллекции", nav_trash: "Корзина", sign_out: "Выйти",
@@ -128,7 +130,8 @@ const ADMIN_DICT = {
     field_auto_delete_own_trash: "Автоматически удалять мои собственные товары из корзины через столько же дней",
     trash_hides_from_owner_in: "Исчезнет у владелицы через {n} дн.",
     trash_auto_deletes_in: "Автоудаление через {n} дн.",
-    trash_kept_until_manual: "Хранится до ручного удаления"
+    trash_kept_until_manual: "Хранится до ручного удаления",
+    theme_light: "Светлая", theme_dark: "Тёмная"
   }
 };
 
@@ -174,6 +177,30 @@ document.querySelectorAll(".lang-switch button").forEach(function (btn) {
     else renderTab();
   });
 });
+
+// Theme: an explicit choice (light/dark) overrides the system preference and
+// is remembered; with no explicit choice, @media(prefers-color-scheme) in the
+// CSS decides, and neither switch button shows as pressed.
+let adminTheme = localStorage.getItem("amilary_admin_theme");
+function applyTheme() {
+  if (adminTheme === "light" || adminTheme === "dark") {
+    document.documentElement.setAttribute("data-theme", adminTheme);
+  } else {
+    document.documentElement.removeAttribute("data-theme");
+  }
+  document.querySelectorAll(".theme-switch button").forEach(function (b) {
+    b.setAttribute("aria-pressed", b.getAttribute("data-theme-choice") === adminTheme ? "true" : "false");
+  });
+}
+document.querySelectorAll(".theme-switch button").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    adminTheme = btn.getAttribute("data-theme-choice");
+    localStorage.setItem("amilary_admin_theme", adminTheme);
+    applyTheme();
+  });
+});
+applyTheme();
+
 applyAdminChrome();
 
 // ---------- Auth ----------
