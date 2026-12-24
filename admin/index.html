@@ -84,7 +84,7 @@
   .field-group { margin-bottom: 1.5em; }
   .lang-row { display: flex; align-items: center; gap: 0.5em; margin-bottom: 0.5em; }
   .lang-row input[type="text"], .lang-row textarea { flex: 1; padding: 0.4em; border: 1px solid var(--border); border-radius: 4px; font-family: inherit; }
-  .lang-row textarea { min-height: 3em; }
+  .lang-row textarea { min-height: 3em; max-height: 20em; resize: vertical; }
   select, input[type="text"] { font-family: inherit; font-size: 1em; }
 
   .photo-list { display: flex; flex-wrap: wrap; gap: 0.75em; margin-bottom: 0.75em; }
@@ -94,7 +94,7 @@
     position: fixed; inset: 0; background: rgba(0,0,0,0.5);
     display: flex; align-items: center; justify-content: center; z-index: 999;
   }
-  .preview-box { background: #fff; padding: 2em; border-radius: 8px; max-width: 360px; }
+  .preview-box { background: #fff; padding: 2em; border-radius: 8px; max-width: 640px; width: 92%; max-height: 85vh; overflow-y: auto; }
 
   /* Minimal reproduction of public-site card classes so previews look right */
   .card { border: 1px solid var(--border); border-radius: 8px; padding: 1em; position: relative; }
@@ -105,9 +105,6 @@
   .badge-soon { position: absolute; top: 0.75em; right: 0.75em; background: var(--accent); color: #fff; font-size: 0.75em; padding: 0.2em 0.6em; border-radius: 10px; }
   .desc { font-size: 0.9em; }
   .collection-includes { font-size: 0.85em; color: var(--muted); }
-  .price { font-weight: bold; }
-  .price-was { text-decoration: line-through; color: var(--muted); font-weight: normal; margin-right: 0.4em; }
-  .price-now { font-weight: bold; color: var(--accent); }
   .whatsapp-link { display: inline-block; }
 
   .lang-switch {

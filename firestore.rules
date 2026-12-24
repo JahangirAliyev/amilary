@@ -35,6 +35,12 @@ service cloud.firestore {
       allow read, write: if isSuperAdmin();
     }
 
+    // Site-wide content settings (e.g. whether the Collections section is
+    // enabled at all). Same access level as products/collections.
+    match /settings/{settingId} {
+      allow read, write: if isContentAdmin();
+    }
+
     // Deny everything else by default.
     match /{document=**} {
       allow read, write: if false;

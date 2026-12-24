@@ -14,9 +14,10 @@ function requireAdmin(request) {
 }
 
 async function regenerateCatalog() {
-  const [productsSnap, collectionsSnap] = await Promise.all([
+  const [productsSnap, collectionsSnap, settingsSnap] = await Promise.all([
     db.collection("products").get(),
-    db.collection("collections").get()
+    db.collection("collections").get(),
+    db.collection("settings").doc("site").get()
   ]);
 
   const products = [];
@@ -33,9 +34,13 @@ async function regenerateCatalog() {
     collections.push({ id: doc.id, ...d.published });
   });
 
+  const settings = settingsSnap.exists ? settingsSnap.data() : {};
+  const collectionsEnabled = settings.collectionsEnabled !== false;
+
   const catalog = {
     products,
     collections,
+    collectionsEnabled,
     generatedAt: new Date().toISOString()
   };
 

@@ -46,10 +46,9 @@ const ADMIN_DICT = {
     field_inspiration: "Inspiration (longer story)", field_includes: "\u201cIncludes:\u201d text",
     field_wa_message: "WhatsApp message (prefilled when a customer taps Inquire/Notify)",
     field_status: "Status", status_available: "Available now", status_coming_soon: "Coming soon",
-    field_price: "Price", field_sale_price: "Sale price (optional)",
-    field_show_sale: "Show this discount on the website",
     field_photos: "Photos", field_products_included: "Which products are included",
     field_exclusive_items: "Pieces exclusive to this collection",
+    field_collections_enabled: "Show the Collections section on the website",
     add_exclusive_item: "+ Add exclusive piece", remove: "Remove",
     btn_save_draft: "Save draft", btn_preview: "Preview", btn_publish: "Save & Publish", btn_cancel: "Cancel",
     btn_close_preview: "Close preview",
@@ -72,10 +71,9 @@ const ADMIN_DICT = {
     field_inspiration: "İlham mənbəyi (uzun hekayə)", field_includes: "\u201cDaxildir:\u201d mətni",
     field_wa_message: "WhatsApp mesajı (müştəri Sorğu/Bildir düyməsini basanda qabaqcadan doldurulur)",
     field_status: "Status", status_available: "Hazırda mövcuddur", status_coming_soon: "Tezliklə",
-    field_price: "Qiymət", field_sale_price: "Endirimli qiymət (istəyə bağlı)",
-    field_show_sale: "Bu endirimi saytda göstər",
     field_photos: "Fotolar", field_products_included: "Hansı məhsullar daxildir",
     field_exclusive_items: "Yalnız bu kolleksiyaya məxsus məhsullar",
+    field_collections_enabled: "Saytda Kolleksiyalar bölməsini göstər",
     add_exclusive_item: "+ Məxsusi məhsul əlavə et", remove: "Sil",
     btn_save_draft: "Qaralamanı saxla", btn_preview: "Önbaxış", btn_publish: "Saxla və dərc et", btn_cancel: "Ləğv et",
     btn_close_preview: "Önbaxışı bağla",
@@ -99,10 +97,9 @@ const ADMIN_DICT = {
     field_inspiration: "Вдохновение (подробная история)", field_includes: "Текст «Состав:»",
     field_wa_message: "Сообщение WhatsApp (заполняется заранее, когда клиент нажимает «Узнать»/«Уведомить»)",
     field_status: "Статус", status_available: "Доступно сейчас", status_coming_soon: "Скоро",
-    field_price: "Цена", field_sale_price: "Цена со скидкой (необязательно)",
-    field_show_sale: "Показывать эту скидку на сайте",
     field_photos: "Фото", field_products_included: "Какие товары входят в состав",
     field_exclusive_items: "Изделия только для этой коллекции",
+    field_collections_enabled: "Показывать раздел «Коллекции» на сайте",
     add_exclusive_item: "+ Добавить эксклюзивное изделие", remove: "Удалить",
     btn_save_draft: "Сохранить черновик", btn_preview: "Предпросмотр", btn_publish: "Сохранить и опубликовать",
     btn_cancel: "Отмена", btn_close_preview: "Закрыть предпросмотр",
@@ -138,6 +135,7 @@ let currentUserEmail = "";
 let currentTab = "products";
 let allProducts = [];
 let allCollections = [];
+let siteSettings = { collectionsEnabled: true };
 let currentEditContext = null; // { type, id, isNew, existing, draft, docId }
 
 document.querySelectorAll(".lang-switch button").forEach(function (btn) {
@@ -193,12 +191,20 @@ onAuthStateChanged(auth, async (user) => {
 // ---------- Data loading ----------
 
 async function loadAll() {
-  const [productsSnap, collectionsSnap] = await Promise.all([
+  const [productsSnap, collectionsSnap, settingsSnap] = await Promise.all([
     getDocs(collection(db, "products")),
-    getDocs(collection(db, "collections"))
+    getDocs(collection(db, "collections")),
+    getDoc(doc(db, "settings", "site"))
   ]);
   allProducts = productsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
   allCollections = collectionsSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+  siteSettings = { collectionsEnabled: settingsSnap.exists() ? settingsSnap.data().collectionsEnabled !== false : true };
+}
+
+async function setCollectionsEnabled(enabled) {
+  await setDoc(doc(db, "settings", "site"), { collectionsEnabled: enabled }, { merge: true });
+  siteSettings.collectionsEnabled = enabled;
+  try { await refreshCatalogFn(); } catch (e) { /* next publish will catch up */ }
 }
 
 function liveItems(type) {
@@ -238,6 +244,20 @@ function renderTab() {
 
 function renderListView(container, type) {
   const items = liveItems(type);
+
+  if (type === "collections") {
+    const toggleLabel = document.createElement("label");
+    toggleLabel.className = "lang-row";
+    toggleLabel.style.marginBottom = "1em";
+    const toggleCb = document.createElement("input");
+    toggleCb.type = "checkbox";
+    toggleCb.checked = !!siteSettings.collectionsEnabled;
+    toggleCb.addEventListener("change", () => setCollectionsEnabled(toggleCb.checked));
+    toggleLabel.appendChild(toggleCb);
+    toggleLabel.append(" " + t("field_collections_enabled"));
+    container.appendChild(toggleLabel);
+  }
+
   const addBtn = document.createElement("button");
   addBtn.className = "btn btn-primary";
   addBtn.textContent = type === "products" ? t("add_product") : t("add_collection");
@@ -350,15 +370,14 @@ function blankLangMap() { return { en: "", az: "", ru: "" }; }
 function blankProduct() {
   return {
     name: blankLangMap(), description: blankLangMap(), inspiration: blankLangMap(), waMessage: blankLangMap(),
-    status: "coming_soon", price: null, salePrice: null, showSale: false, photos: []
+    status: "coming_soon", photos: []
   };
 }
 
 function blankCollection() {
   return {
     name: blankLangMap(), description: blankLangMap(), includesText: blankLangMap(), waMessage: blankLangMap(),
-    productIds: [], exclusiveItems: [], status: "coming_soon",
-    price: null, salePrice: null, showSale: false, photos: []
+    productIds: [], exclusiveItems: [], status: "coming_soon", photos: []
   };
 }
 
@@ -367,8 +386,6 @@ function openEditForm(type, id) {
   const existing = isNew ? null : (type === "products" ? allProducts : allCollections).find((p) => p.id === id);
   const draft = isNew ? (type === "products" ? blankProduct() : blankCollection()) : JSON.parse(JSON.stringify(existing.draft));
   // Backfill fields that may be missing on docs created before this schema existed.
-  draft.salePrice = draft.salePrice || null;
-  draft.showSale = !!draft.showSale;
   draft.photos = draft.photos || [];
   if (type === "collections") draft.exclusiveItems = draft.exclusiveItems || [];
   const docId = isNew ? doc(collection(db, type)).id : id;
@@ -425,41 +442,6 @@ function renderEditFormBody() {
   statusSelect.addEventListener("change", () => { draft.status = statusSelect.value; });
   statusWrap.appendChild(statusSelect);
   form.appendChild(statusWrap);
-
-  // Price + optional sale (products and collections both)
-  const priceWrap = document.createElement("div");
-  priceWrap.className = "field-group";
-  const priceH = document.createElement("h4");
-  priceH.textContent = t("field_price");
-  priceWrap.appendChild(priceH);
-  const priceInput = document.createElement("input");
-  priceInput.type = "text";
-  priceInput.placeholder = "e.g. 45 AZN";
-  priceInput.value = draft.price || "";
-  priceInput.addEventListener("input", () => { draft.price = priceInput.value; });
-  priceWrap.appendChild(priceInput);
-
-  const saleH = document.createElement("h4");
-  saleH.style.marginTop = "1em";
-  saleH.textContent = t("field_sale_price");
-  priceWrap.appendChild(saleH);
-  const saleInput = document.createElement("input");
-  saleInput.type = "text";
-  saleInput.placeholder = "e.g. 35 AZN";
-  saleInput.value = draft.salePrice || "";
-  saleInput.addEventListener("input", () => { draft.salePrice = saleInput.value; });
-  priceWrap.appendChild(saleInput);
-
-  const showSaleLabel = document.createElement("label");
-  showSaleLabel.className = "lang-row";
-  const showSaleCb = document.createElement("input");
-  showSaleCb.type = "checkbox";
-  showSaleCb.checked = !!draft.showSale;
-  showSaleCb.addEventListener("change", () => { draft.showSale = showSaleCb.checked; });
-  showSaleLabel.appendChild(showSaleCb);
-  showSaleLabel.append(" " + t("field_show_sale"));
-  priceWrap.appendChild(showSaleLabel);
-  form.appendChild(priceWrap);
 
   // Collection-only: product pick-list + exclusive pieces
   if (type === "collections") {

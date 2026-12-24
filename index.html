@@ -415,7 +415,6 @@
   .card-sketch img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
   .card h3 { font-size: 1.15rem; }
   .card p.desc { color: var(--color-ink-soft); font-size: 0.92rem; flex-grow: 1; }
-  .card p.price { font-weight: 600; color: var(--color-accent); font-size: 0.95rem; margin: -8px 0 0; }
   .card .btn { align-self: flex-start; }
 
   .collections-grid {
@@ -1136,12 +1135,19 @@
   var collectionsPanelEl = document.getElementById("collectionsPanel");
   singlesPanelEl.innerHTML = '<p class="muted">Loading…</p>';
 
-  var catalog = { products: [], collections: [] };
+  var catalog = { products: [], collections: [], collectionsEnabled: true };
   try {
     var catalogResp = await fetch(CATALOG_URL, { cache: "no-store" });
     if (catalogResp.ok) catalog = await catalogResp.json();
   } catch (e) {
     // Network hiccup — panels render empty rather than crash the page.
+  }
+
+  if (catalog.collectionsEnabled === false) {
+    var viewToggleEl = document.querySelector(".view-toggle");
+    if (viewToggleEl) viewToggleEl.style.display = "none";
+    singlesPanel.hidden = false;
+    collectionsPanel.hidden = true;
   }
 
   var PRODUCT_ICONS = {};
@@ -1167,14 +1173,6 @@
 
   var PRODUCT_PHOTOS = {};
 
-  function priceHtmlFor(item){
-    if (!item.price) return "";
-    if (item.showSale && item.salePrice) {
-      return '<p class="price"><span class="price-was">' + escHtml(item.price) + '</span> <span class="price-now">' + escHtml(item.salePrice) + "</span></p>";
-    }
-    return '<p class="price">' + escHtml(item.price) + "</p>";
-  }
-
   var singlesHtml = "";
   catalog.products.forEach(function(p){
     PRODUCT_ICONS[p.id] = iconFor(p.photos);
@@ -1182,14 +1180,12 @@
     INSP_KEY[p.id] = "insp_item_" + p.id;
     PRODUCT_WA_KEY[p.id] = "wa_item_" + p.id;
     var isSoon = p.status === "coming_soon";
-    var priceHtml = isSoon ? "" : priceHtmlFor(p);
     singlesHtml +=
       '<div class="card' + (isSoon ? " card-soon" : "") + '" data-product="' + p.id + '" role="button" tabindex="0">' +
         (isSoon ? '<span class="badge-soon" data-i18n="badge_soon">Coming Soon</span>' : "") +
         '<div class="card-sketch">' + PRODUCT_ICONS[p.id] + "</div>" +
         '<h3 data-i18n="card_' + p.id + '_title"></h3>' +
         '<p class="desc" data-i18n="card_' + p.id + '_desc"></p>' +
-        priceHtml +
         '<a class="btn btn-outline btn-small whatsapp-link" href="#" target="_blank" rel="noopener" data-wa-key="wa_item_' + p.id + '" data-i18n="' + (isSoon ? "btn_notify" : "btn_inquire") + '"></a>' +
       "</div>";
   });
@@ -1211,7 +1207,6 @@
       waKey: "wa_item_" + c.id
     };
     var isSoon = c.status === "coming_soon";
-    var priceHtml = isSoon ? "" : priceHtmlFor(c);
     collectionsHtml +=
       '<div class="card' + (isSoon ? " card-soon" : "") + '" data-collection="' + c.id + '" role="button" tabindex="0">' +
         (isSoon ? '<span class="badge-soon" data-i18n="badge_preview">Preview</span>' : "") +
@@ -1219,7 +1214,6 @@
         '<h3 data-i18n="coll_' + c.id + '_title"></h3>' +
         '<p class="desc" data-i18n="coll_' + c.id + '_desc"></p>' +
         '<p class="collection-includes" data-i18n="coll_' + c.id + '_includes"></p>' +
-        priceHtml +
         '<a class="btn btn-outline btn-small whatsapp-link" href="#" target="_blank" rel="noopener" data-wa-key="wa_item_' + c.id + '" data-i18n="' + (isSoon ? "btn_notify" : "btn_inquire") + '"></a>' +
       "</div>";
   });
