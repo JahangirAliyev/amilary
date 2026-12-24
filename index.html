@@ -518,6 +518,7 @@
     grid-template-columns: 1.3fr 0.9fr;
     gap: 40px;
     padding-bottom: 36px;
+    align-items: center;
   }
   .contact-grid h3 { font-size: 1.1rem; margin-bottom: 14px; }
   .contact-links { display: flex; flex-direction: column; gap: 12px; list-style: none; padding: 0; margin: 0; }
@@ -527,13 +528,6 @@
   }
   .contact-links a:hover { color: var(--color-accent); }
   .contact-links svg { width: 18px; height: 18px; flex-shrink: 0; }
-  .direct-contact { margin-top: 16px; display: flex; flex-direction: column; gap: 3px; }
-  .direct-contact-label {
-    font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--color-accent-soft); font-weight: 700;
-  }
-  .direct-contact-name { font-family: var(--font-display); font-size: 1.1rem; color: var(--color-ink); }
-  .direct-contact-phone { font-size: 0.95rem; color: var(--color-ink-soft); }
   .footer-bottom {
     border-top: 1px solid var(--color-line);
     padding: 20px 0;
@@ -824,11 +818,6 @@
       <div>
         <h3 data-i18n="contact_heading">Get in Touch</h3>
         <p class="body-text" style="color:var(--color-ink-soft); max-width:40ch;" data-i18n="contact_sub">For orders, custom pieces or questions — message us directly.</p>
-        <div class="direct-contact">
-          <span class="direct-contact-label" data-i18n="direct_contact_label">Direct Contact</span>
-          <span class="direct-contact-name" data-i18n="owner_name_placeholder">[Owner's name]</span>
-          <span class="direct-contact-phone">+994 00 000 00 00</span>
-        </div>
       </div>
       <div>
         <h3 data-i18n="nav_contact">Contact</h3>
@@ -935,7 +924,6 @@
       opt_brooch:"Beaded Brooch", opt_bag:"Pearl Clutch", opt_ornament:"Christmas Ornament", opt_other:"Other",
       submit_whatsapp:"Send via WhatsApp", form_note:"Opens WhatsApp with your details filled in — nothing is sent until you press send there.",
       contact_heading:"Get in Touch", contact_sub:"For orders, custom pieces or questions — message us directly.",
-      direct_contact_label:"Direct Contact", owner_name_placeholder:"[Owner's name]",
       whatsapp_label:"WhatsApp", location:"Baku, Azerbaijan",
       footer_rights:"All pieces handmade to order.",
       wa_greeting:"Hi AMILARY! My name is", wa_interest:"I'm interested in:", wa_message:"Message:"
@@ -983,7 +971,6 @@
       opt_brooch:"Muncuqlu Broş", opt_bag:"Mirvari Çanta", opt_ornament:"Milad Bəzəyi", opt_other:"Digər",
       submit_whatsapp:"WhatsApp ilə göndər", form_note:"WhatsApp açılacaq və məlumatlarınız doldurulacaq — siz göndər düyməsini basana qədər heç nə göndərilmir.",
       contact_heading:"Bizimlə əlaqə", contact_sub:"Sifarişlər, fərdi məhsullar və ya suallar üçün birbaşa yazın.",
-      direct_contact_label:"Birbaşa Əlaqə", owner_name_placeholder:"[Sahibinin adı]",
       whatsapp_label:"WhatsApp", location:"Bakı, Azərbaycan",
       footer_rights:"Bütün məhsullar sifarişlə əl ilə hazırlanır.",
       wa_greeting:"Salam AMILARY! Mənim adım", wa_interest:"Maraqlandığım məhsul:", wa_message:"Mesaj:"
@@ -1031,7 +1018,6 @@
       opt_brooch:"Брошь из бисера", opt_bag:"Жемчужный клатч", opt_ornament:"Рождественское украшение", opt_other:"Другое",
       submit_whatsapp:"Отправить через WhatsApp", form_note:"Откроется WhatsApp с заполненными данными — ничего не отправится, пока вы сами не нажмёте отправить.",
       contact_heading:"Связаться с нами", contact_sub:"По вопросам заказов и индивидуальных изделий — пишите напрямую.",
-      direct_contact_label:"Прямой контакт", owner_name_placeholder:"[Имя владельца]",
       whatsapp_label:"WhatsApp", location:"Баку, Азербайджан",
       footer_rights:"Все изделия изготавливаются вручную на заказ.",
       wa_greeting:"Здравствуйте, AMILARY! Меня зовут", wa_interest:"Меня интересует:", wa_message:"Сообщение:"
